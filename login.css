@@ -739,3 +739,14 @@ body.light-mode .toggle-password:hover {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* ==========================================================================
+   DEMO — ajustes de legibilidad y pantallas bajas
+   ========================================================================== */
+.lp-tagline { color: rgba(255, 255, 255, 0.65); }
+.lp-feat-sub, .lp-footer { color: rgba(255, 255, 255, 0.55); }
+
+@media (max-height: 640px) and (min-width: 480px) {
+  html, body { overflow-y: auto; }
+  body { align-items: flex-start; padding-block: 16px; }
+}

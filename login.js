@@ -1,7 +1,14 @@
 // ==========================================================================
-// LOGIN JS, MANEJO DE AVATAR ANIMADO Y AUTENTICACIÓN CON SUPABASE O llamado Main Js
-// 
+// LOGIN DE LA DEMO — yeti animado
 // ==========================================================================
+const DEMO_USER = 'admin';
+const DEMO_PASS = '1234';
+
+// Si el CDN de GSAP falla, el login sigue funcionando sin animación.
+if (typeof gsap === 'undefined') {
+  window.gsap = { to() { }, set() { }, killTweensOf() { } };
+}
+
 
 // ==========================================================================
 // 1. REFERENCIAS A ELEMENTOS DEL DOM
@@ -10,14 +17,6 @@ const email = document.querySelector('#email');
 const password = document.querySelector('#password');
 const loginForm = document.querySelector('#loginForm');
 const themeToggleBtn = document.querySelector('#themeToggle');
-// Importar Supabase (ya lo tienes en el HTML)
-const SUPABASE_URL = 'https://unkbcfqmgvfmxyvlcqpc.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVua2JjZnFtZ3ZmbXh5dmxjcXBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5MjY1ODQsImV4cCI6MjA5NTUwMjU4NH0.EeQ2srU-Ovni96AXSd_ZWblZMNgN1qwJYbUjCiBoiJE';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-// Variable global para manejar sesión
-let currentSession = null;
-
 // Elementos del avatar SVG
 const mySVG = document.querySelector('.mySVG');
 const armL = document.querySelector('.armL');
@@ -88,7 +87,7 @@ function getCoord(e) {
   const svgRect = mySVG.getBoundingClientRect();
   
   svgCoords = { x: svgRect.left, y: svgRect.top };
-  screenCenter = svgCoords.x + (mySVG.offsetWidth / 2);
+  screenCenter = svgCoords.x + (svgRect.width / 2);
   caretPos = caretCoords.x + emailCoords.x;
   dFromC = screenCenter - caretPos;
   
@@ -170,7 +169,7 @@ function updateMouthExpression(value) {
   curEmailIndex = value.length;
   
   if (curEmailIndex > 0) {
-    if (value.includes('@')) {
+    if (value.trim().toLowerCase() === DEMO_USER) {
       // Boca grande (sorpresa/feliz) — escalado del grupo (sin plugin MorphSVG)
       mouthStatus = 'large';
       gsap.to(mouth, { duration: 1, scaleX: 1.55, scaleY: 1.75, transformOrigin: 'center center', ease: 'expo.out' });
@@ -249,7 +248,8 @@ function onEmailBlur(e) {
 }
 
 function onPasswordFocus() {
-  coverEyes();
+  // Con la contraseña visible el yeti sigue mirando.
+  if (password.type === 'password') coverEyes();
 }
 
 function onPasswordBlur(event) {
@@ -318,7 +318,8 @@ gsap.set(armR, { x: -93, y: 220, rotation: -105, transformOrigin: 'top right' })
 // ==========================================================================
 
 // Cargar tema guardado
-const savedTheme = localStorage.getItem('theme');
+function readTheme() { try { return localStorage.getItem('theme'); } catch (err) { return null; } }
+const savedTheme = readTheme();
 if (savedTheme === 'light') {
   document.body.classList.add('light-mode');
 }
@@ -326,157 +327,14 @@ if (savedTheme === 'light') {
 themeToggleBtn.addEventListener('click', () => {
   document.body.classList.toggle('light-mode');
   const newTheme = document.body.classList.contains('light-mode') ? 'light' : 'dark';
-  localStorage.setItem('theme', newTheme);
+  try { localStorage.setItem('theme', newTheme); } catch (err) { }
 });
 
 // ==========================================================================
-// 7. LÓGICA DE AUTENTICACIÓN CON SUPABASE (REEMPLAZAR SECCIÓN 7)
+// 7. ACCESO DE LA DEMO
+// Usuario y clave fijos, visibles en este archivo: sirve para mostrar el
+// login, NO para proteger información real.
 // ==========================================================================
-
-/**
- * Verifica si hay una sesión activa en Supabase
- */
-async function checkActiveSession() {
-    try {
-        const { data: { session }, error } = await supabaseClient.auth.getSession();
-        
-        if (session) {
-            console.log('✅ Sesión activa encontrada:', session.user.email);
-            currentSession = session;
-            
-            // Verificar a qué propiedad pertenece el usuario
-            const { data: userData, error: userError } = await supabaseClient
-                .from('usuarios')
-                .select('property_id, name, role')
-                .eq('id', session.user.id)
-                .single();
-            
-            if (userData && !userError) {
-                localStorage.setItem('property_id', userData.property_id);
-                localStorage.setItem('user_name', userData.name);
-                localStorage.setItem('user_role', userData.role);
-            }
-            
-            window.location.href = '../Dashboard/dashboard.html';
-        }
-    } catch (error) {
-        console.log('No hay sesión activa');
-    }
-}
-
-/**
- * Iniciar sesión con Supabase
- */
-async function loginWithSupabase(email, password) {
-    try {
-        // 1. Autenticar con Supabase Auth
-        const { data: authData, error: authError } = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
-        
-        if (authError) {
-            // Traducir errores comunes
-            if (authError.message.includes('Invalid login credentials')) {
-                throw new Error('Correo o contraseña incorrectos');
-            }
-            throw authError;
-        }
-        
-        if (!authData.user) {
-            throw new Error('Error al iniciar sesión');
-        }
-        
-        console.log('✅ Usuario autenticado:', authData.user.email);
-        
-        // 2. Obtener perfil del usuario desde la tabla usuarios
-        const { data: userProfile, error: profileError } = await supabaseClient
-            .from('usuarios')
-            .select(`
-                id,
-                name,
-                email,
-                role,
-                property_id,
-                properties:property_id (
-                    id,
-                    name,
-                    logo_url
-                )
-            `)
-            .eq('id', authData.user.id)
-            .single();
-        
-        if (profileError) {
-            console.warn('⚠️ Perfil no encontrado, usando datos básicos');
-        }
-        
-        // 3. Obtener la propiedad del usuario
-        const propertyId = userProfile?.property_id || 
-                          (await getDefaultProperty(authData.user.id));
-        
-        // 4. Guardar datos de sesión
-        const sessionData = {
-            user_id: authData.user.id,
-            user_email: authData.user.email,
-            user_name: userProfile?.name || email.split('@')[0],
-            user_role: userProfile?.role || 'usuario',
-            property_id: propertyId,
-            property_name: userProfile?.properties?.name || 'RoomDesk',
-            property_logo: userProfile?.properties?.logo_url || null,
-            login_time: new Date().toISOString(),
-            token: authData.session.access_token
-        };
-        
-        // Guardar en localStorage
-        Object.keys(sessionData).forEach(key => {
-            localStorage.setItem(key, sessionData[key]);
-        });
-        
-        // También guardar la sesión completa (para el dashboard)
-        localStorage.setItem('supabase_session', JSON.stringify(authData.session));
-        
-        return {
-            success: true,
-            data: sessionData
-        };
-        
-    } catch (error) {
-        console.error('❌ Error de login:', error);
-        return {
-            success: false,
-            error: error.message || 'Error al iniciar sesión'
-        };
-    }
-}
-
-/**
- * Obtiene la propiedad por defecto para el usuario
- */
-async function getDefaultProperty(userId) {
-    try {
-        // Buscar la primera propiedad disponible
-        const { data: properties, error } = await supabaseClient
-            .from('properties')
-            .select('id, name')
-            .limit(1);
-        
-        if (properties && properties.length > 0) {
-            // Asignar esta propiedad al usuario
-            await supabaseClient
-                .from('usuarios')
-                .update({ property_id: properties[0].id })
-                .eq('id', userId);
-            
-            return properties[0].id;
-        }
-        
-        return null;
-    } catch (error) {
-        console.error('Error al obtener propiedad:', error);
-        return null;
-    }
-}
 
 /**
  * Muestra mensaje de error en el formulario
@@ -519,7 +377,8 @@ function showLoginError(message) {
     });
     
     // Limpiar después de 3 segundos
-    setTimeout(() => {
+    clearTimeout(showLoginError.timer);
+    showLoginError.timer = setTimeout(() => {
         email.classList.remove('error');
         password.classList.remove('error');
         if (errorMsg.parentElement) {
@@ -531,7 +390,7 @@ function showLoginError(message) {
 /**
  * Muestra animación de éxito y redirige
  */
-function showLoginSuccess(userData) {
+function showLoginSuccess(userName) {
     // Limpiar errores
     email.classList.remove('error');
     password.classList.remove('error');
@@ -541,7 +400,7 @@ function showLoginSuccess(userData) {
     // Mostrar mensaje de éxito
     const successMsg = document.createElement('div');
     successMsg.className = 'form-success-message';
-    successMsg.textContent = `¡Bienvenido ${userData.user_name}!`;
+    successMsg.textContent = `¡Bienvenido ${userName}!`;
     successMsg.style.cssText = `
         color: #4CAF50;
         text-align: center;
@@ -573,57 +432,32 @@ function showLoginSuccess(userData) {
     
     // Redirigir al dashboard
     setTimeout(() => {
-        window.location.href = '../Dashboard/dashboard.html';
+        window.location.href = 'panel.html';
     }, 800);
 }
 
-// Verificar sesión activa al cargar
-document.addEventListener('DOMContentLoaded', () => {
-    checkActiveSession();
-});
+loginForm.addEventListener('submit', (e) => {
+  e.preventDefault();
 
-// Manejar envío del formulario con Supabase
-loginForm.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    
-    const userEmail = email.value.trim();
-    const userPassword = password.value;
-    
-    // Validar campos vacíos
-    if (!userEmail || !userPassword) {
-        showLoginError('Por favor completa todos los campos');
-        return;
-    }
-    
-    // Validar formato de email
-    if (!userEmail.includes('@')) {
-        showLoginError('Ingresa un correo electrónico válido');
-        return;
-    }
-    
-    // Mostrar estado de carga
-    const submitBtn = document.querySelector('#login');
-    const originalText = submitBtn.textContent;
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Verificando...';
-    
-    // Intentar login con Supabase
-    const result = await loginWithSupabase(userEmail, userPassword);
-    
-    if (result.success) {
-        showLoginSuccess(result.data);
-    } else {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
-        showLoginError(result.error);
-        
-        // Descubrir ojos (efecto visual)
-        uncoverEyes();
-        
-        // Limpiar contraseña
-        password.value = '';
-        password.focus();
-    }
+  const user = email.value.trim().toLowerCase();
+  const pass = password.value;
+
+  if (!user || !pass) {
+    showLoginError('Por favor completa todos los campos');
+    return;
+  }
+
+  if (user !== DEMO_USER || pass !== DEMO_PASS) {
+    showLoginError('Usuario o contraseña incorrectos');
+    uncoverEyes();
+    password.value = '';
+    password.focus();
+    return;
+  }
+
+  try { sessionStorage.setItem('roomdesk_demo_session', '1'); } catch (err) { }
+  uncoverEyes();
+  showLoginSuccess('admin');
 });
 
 // ==========================================================================
@@ -634,15 +468,6 @@ loginForm.addEventListener('submit', async function(e) {
 password.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
     e.preventDefault();
-    loginForm.dispatchEvent(new Event('submit'));
+    loginForm.requestSubmit();
   }
 });
-
-// ==========================================================================
-// 9. DETECCIÓN DE GSAP (DEBUG)
-// ==========================================================================
-if (typeof gsap === 'undefined') {
-  console.error('GSAP no está disponible. Verifica la carga del CDN.');
-} else {
-  console.log('✅ GSAP cargado correctamente v' + gsap.version);
-}

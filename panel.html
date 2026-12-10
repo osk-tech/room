@@ -1,16 +1,24 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="RoomDesk — Panel de administración hotelera. Gestiona reservaciones, huéspedes y habitaciones desde un solo lugar.">
-    <title>RoomDesk — Dashboard</title>
+    <title>RoomDesk — Demo (Hotel Oasis)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="dashboardstyle.css">
+    <script>
+        // Sin sesión de demo se vuelve al login. Es solo una muestra: no protege datos reales.
+        (function () {
+            var ok = false, theme = null;
+            try { ok = sessionStorage.getItem('roomdesk_demo_session') === '1'; theme = localStorage.getItem('theme'); } catch (e) { }
+            if (!ok) window.location.replace('index.html');
+            if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        })();
+    </script>
 </head>
 
 <body>
@@ -39,11 +47,8 @@
                 <h1>RoomDesk</h1>
             </div>
             <div class="header-actions">
-                <div id="offline-badge-mobile" class="offline-badge" role="status" aria-live="polite" style="display:none;">
-                    <span class="offline-dot" aria-hidden="true"></span>
-                    <span id="offline-text-mobile">Offline</span>
-                </div>
-                <div class="avatar-circle-mobile" aria-hidden="true">O</div>
+                <span class="demo-pill">Demo</span>
+                <div class="avatar-circle-mobile" aria-hidden="true">A</div>
             </div>
         </header>
 
@@ -122,19 +127,6 @@
                         </div>
                     </button>
 
-                    <button class="nav-btn">
-                        <div class="btn-content">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                            <span>Calendario</span>
-                        </div>
-                    </button>
-
                     <div class="menu-section-divider" role="separator"></div>
 
                     <button class="nav-btn">
@@ -159,18 +151,6 @@
                         </div>
                     </button>
 
-                    <button class="nav-btn">
-                        <div class="btn-content">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path
-                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
-                                </path>
-                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-                            </svg>
-                            <span>Config. Canal</span>
-                        </div>
-                    </button>
                 </div>
 
                 <div class="divider" role="separator"></div>
@@ -207,7 +187,7 @@
                         </svg>
                     </div>
                     <div class="user-info">
-                        <span class="user-name">oasistraveler</span>
+                        <span class="user-name">Administrador</span>
                         <span class="user-role">Administrador</span>
                     </div>
                 </div>
@@ -235,15 +215,10 @@
             <header class="main-header">
                 <div class="header-top">
                     <div>
-                        <h1 id="crud-title">Bienvenido de nuevo, oasistraveler</h1>
+                        <h1 id="crud-title">Bienvenido de nuevo, Administrador</h1>
                         <p id="crud-subtitle">Aquí tienes el resumen del día.</p>
                     </div>
-                    <!-- Badge de estado offline — oculto por defecto, JS lo muestra -->
-                    <div id="offline-badge" class="offline-badge" role="status" aria-live="polite"
-                        style="display:none;">
-                        <span class="offline-dot" aria-hidden="true"></span>
-                        <span id="offline-text">Sin conexión</span>
-                    </div>
+                    <span class="demo-pill">Modo demo</span>
                 </div>
             </header>
 
@@ -304,6 +279,35 @@
                 </div>
             </section>
 
+            <!-- ================================================
+                 CALENDARIO GANTT (solo en Dashboard)
+                 ================================================ -->
+            <section class="data-box gantt-box" id="gantt-section" aria-labelledby="gantt-title">
+                <div class="gantt-head">
+                    <div>
+                        <h3 id="gantt-title">Calendario de ocupación</h3>
+                        <p class="gantt-range" id="gantt-range" aria-live="polite"></p>
+                    </div>
+                    <div class="gantt-nav">
+                        <button type="button" class="btn-icon" id="gantt-prev" aria-label="Semana anterior">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button type="button" class="btn-secondary" id="gantt-today">Hoy</button>
+                        <button type="button" class="btn-icon" id="gantt-next" aria-label="Semana siguiente">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="gantt-scroll" id="gantt-scroll"><div class="gantt" id="gantt"></div></div>
+                <div class="gantt-legend">
+                    <span><i class="gantt-key confirmed"></i>Confirmada</span>
+                    <span><i class="gantt-key inhouse"></i>Alojado</span>
+                    <span><i class="gantt-key pending"></i>Pendiente</span>
+                    <span><i class="gantt-key done"></i>Finalizada</span>
+                    <span><i class="gantt-key maint"></i>Mantenimiento</span>
+                </div>
+            </section>
+
             <section id="reports-section" style="display: none;" aria-label="Generador de reportes">
                 <div class="reports-container">
                     <div class="reports-header">
@@ -320,6 +324,7 @@
                                 <option value="guests">Huéspedes</option>
                                 <option value="revenue">Ingresos</option>
                                 <option value="consumptions">Consumos</option>
+                                <option value="channels">Canales</option>
                             </select>
                         </div>
                         <div class="date-range-group">
@@ -358,7 +363,7 @@
                                 <thead>
                                     <tr>
                                         <th>Nombre</th>
-                                        <th>Tipo</th>
+                                        <th>Período</th>
                                         <th>Fecha</th>
                                         <th>Tamaño</th>
                                         <th>Acciones</th>
@@ -366,12 +371,22 @@
                                 </thead>
                                 <tbody id="reports-table-body">
                                     <tr class="row-empty">
-                                        <td colspan="5" class="table-empty">
-                                            <span class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6"/></svg></span>
-                                            <span>No hay reportes generados</span>
-                                        </td>
+                                        <td colspan="5" style="text-align:center;">No hay reportes generados</td>
                                     </tr>
                                 </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="saved-reports" id="channels-section">
+                        <div class="section-head">
+                            <h4>Canales de reserva</h4>
+                            <button type="button" class="btn-secondary" id="btn-add-channel">Añadir canal</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="crud-table">
+                                <thead id="channels-table-head"></thead>
+                                <tbody id="channels-table-body"></tbody>
                             </table>
                         </div>
                     </div>
@@ -381,9 +396,6 @@
             <section class="content-data">
                 <div class="data-box" id="main-data-box">
                     <h3 id="data-box-title">Actividad Reciente</h3>
-                    <div class="placeholder-content" id="dashboard-placeholder">
-                        <p>No hay eventos recientes pendientes.</p>
-                    </div>
                     <div class="table-responsive" id="crud-table-container" style="display: none;">
                         <table class="crud-table">
                             <thead id="crud-table-head"></thead>
@@ -391,31 +403,6 @@
                         </table>
                     </div>
                 </div>
-            </section>
-
-            <!-- ================================================
-                 CALENDARIO DE RESERVAS
-                 ================================================ -->
-            <section id="calendar-section" style="display:none;" aria-label="Calendario de reservas">
-                <div class="calendar-header">
-                    <div class="calendar-month-nav">
-                        <button class="btn-icon" id="btn-cal-prev" aria-label="Mes anterior">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                        </button>
-                        <button class="btn-secondary" id="btn-cal-today">Hoy</button>
-                        <button class="btn-icon" id="btn-cal-next" aria-label="Mes siguiente">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </button>
-                    </div>
-                    <h3 id="calendar-month-label">Mes</h3>
-                    <div class="calendar-legend">
-                        <span><i class="cal-dot cal-dot-reserved"></i> Reservada</span>
-                        <span><i class="cal-dot cal-dot-occupied"></i> Ocupada</span>
-                        <span><i class="cal-dot cal-dot-available"></i> Disponible</span>
-                        <span><i class="cal-dot cal-dot-past"></i> Pasado</span>
-                    </div>
-                </div>
-                <div id="calendar-rooms-container"></div>
             </section>
 
         </main>
@@ -432,6 +419,7 @@
                 <input type="hidden" id="record-id">
                 <div id="modal-form-fields"></div>
                 <div class="modal-footer">
+                    <button type="button" class="btn-primary" id="btn-edit-detail" hidden>Editar</button>
                     <button type="submit" class="btn-primary" id="btn-submit-form">Guardar Cambios</button>
                 </div>
             </form>
@@ -455,43 +443,16 @@
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="db-offline.js"></script>
-    <script src="script.js"></script>
+    <script src="script-demo.js"></script>
 
-    <!-- Registro del Service Worker -->
     <script>
-        if ('serviceWorker' in navigator && window.isSecureContext) {
-            window.addEventListener('load', async () => {
-                try {
-                    // El sw.js está en la raíz del sitio (un nivel arriba de /Dashboard/)
-                    const registration = await navigator.serviceWorker.register('../sw.js', {
-                        scope: '/'
-                    });
-                    console.log('[SW] Registrado con scope:', registration.scope);
-
-                    // Si hay una versión nueva del SW esperando, notifica al usuario
-                    registration.addEventListener('updatefound', () => {
-                        const newWorker = registration.installing;
-                        newWorker.addEventListener('statechange', () => {
-                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                console.log('[SW] Nueva versión disponible');
-                            }
-                        });
-                    });
-                } catch (error) {
-                    console.warn('[SW] No se pudo registrar:', error.message);
-                }
-            });
-        }
-
         // ============================================================
         // Drawer móvil — abrir/cerrar el menú lateral
         // ============================================================
-        const btnHamburger  = document.getElementById('btn-hamburger');
+        const btnHamburger = document.getElementById('btn-hamburger');
         const btnCloseDrawer = document.getElementById('btn-close-drawer');
         const drawerBackdrop = document.getElementById('drawer-backdrop');
-        const sidebarEl       = document.getElementById('sidebar');
+        const sidebarEl = document.getElementById('sidebar');
 
         function openDrawer() {
             sidebarEl.classList.add('open');
@@ -502,7 +463,7 @@
             drawerBackdrop.classList.remove('open');
         }
 
-        if (btnHamburger)   btnHamburger.addEventListener('click', openDrawer);
+        if (btnHamburger) btnHamburger.addEventListener('click', openDrawer);
         if (btnCloseDrawer) btnCloseDrawer.addEventListener('click', closeDrawer);
         if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
 
@@ -512,23 +473,6 @@
                 if (window.innerWidth <= 768) closeDrawer();
             });
         });
-
-        // Sincroniza el badge offline del header móvil con el del desktop
-        function syncMobileOfflineBadge() {
-            const desktopBadge = document.getElementById('offline-badge');
-            const mobileBadge  = document.getElementById('offline-badge-mobile');
-            const mobileText   = document.getElementById('offline-text-mobile');
-            if (!desktopBadge || !mobileBadge) return;
-            const visible = desktopBadge.style.display !== 'none';
-            mobileBadge.style.display = visible ? 'flex' : 'none';
-            mobileBadge.className = desktopBadge.className;
-            if (mobileText) mobileText.textContent = document.getElementById('offline-text')?.textContent || 'Offline';
-        }
-        const offlineBadgeObserver = new MutationObserver(syncMobileOfflineBadge);
-        const offlineBadgeEl = document.getElementById('offline-badge');
-        if (offlineBadgeEl) {
-            offlineBadgeObserver.observe(offlineBadgeEl, { attributes: true, childList: true, subtree: true });
-        }
     </script>
 
 </body>

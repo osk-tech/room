@@ -1,8 +1,0 @@
-
-# ============================================================
-# Cloudflare Pages — redirecciones
-# ============================================================
-
-# Booking Engine — URLs cortas para huéspedes
-/reservar              /Booking%20Engine/Reservas/index.html        200
-/reservar/mi-reserva   /Booking%20Engine/Reservas/mi-reserva.html   200
