@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     // ============================================================
-    // 2. DATOS DE EJEMPLO — Hotel Oasis
+    // 2. DATOS DE EJEMPLO — Hotel Ejemplo
     // ============================================================
 
     // status: 'Disponible' o 'Mantenimiento'. "Ocupada" se calcula según las reservas.
@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const kind = () => ({ Dashboard: 'Reservaciones', Reportes: 'Config. Canal' }[currentSection] || currentSection);
 
     document.querySelectorAll('.user-name').forEach(el => el.textContent = 'admin');
-    document.querySelectorAll('.user-role').forEach(el => el.textContent = 'Hotel Oasis');
+    document.querySelectorAll('.user-role').forEach(el => el.textContent = 'Hotel Ejemplo');
     $('crud-title').textContent = 'Bienvenido, admin';
 
     $('logout-btn').addEventListener('click', async () => {

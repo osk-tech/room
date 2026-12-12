@@ -285,6 +285,14 @@ loginForm.addEventListener('submit', (e) => {
   showLoginSuccess('admin');
 });
 
+// Botón "Completar por mí": llena los datos de la demo
+document.querySelector('#fillDemo')?.addEventListener('click', () => {
+  email.value = DEMO_USER;
+  email.parentElement.classList.add('focusWithText');
+  password.value = DEMO_PASS;
+  document.querySelector('#login').focus();
+});
+
 // ==========================================================================
 // 8. MANEJO DE TECLAS (ACCESIBILIDAD)
 // ==========================================================================
