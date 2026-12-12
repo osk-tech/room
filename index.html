@@ -12,9 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="login.css">
 
-
-
-
   <script defer src="login.js"></script>
 </head>
 
@@ -52,15 +49,16 @@
         <!-- Brand -->
         <div class="lp-brand">
           <div class="lp-brand-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
+            <svg viewBox="0 0 24 24" fill="none" stroke="#13261b" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1.5" />
-              <rect x="14" y="3" width="7" height="7" rx="1.5" />
-              <rect x="3" y="14" width="7" height="7" rx="1.5" />
-              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              <path d="M4 17a8 8 0 0 1 16 0" />
+              <line x1="2.5" y1="17" x2="21.5" y2="17" />
+              <line x1="12" y1="9" x2="12" y2="6.5" />
+              <line x1="10" y1="6" x2="14" y2="6" />
+              <line x1="4" y1="20" x2="20" y2="20" />
             </svg>
           </div>
-          <span class="lp-brand-name">RoomDesk</span>
+          <span class="lp-brand-name">Room<span class="lp-brand-gold">Desk</span></span>
         </div>
 
         <!-- Badge -->
@@ -78,7 +76,7 @@
         <ul class="lp-features" role="list">
           <li class="lp-feature">
             <div class="lp-feat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3fbf74" stroke-width="2" stroke-linecap="round"
+              <svg viewBox="0 0 24 24" fill="none" stroke="#e0b85c" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <line x1="16" y1="2" x2="16" y2="6" />
@@ -93,7 +91,7 @@
           </li>
           <li class="lp-feature">
             <div class="lp-feat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3fbf74" stroke-width="2" stroke-linecap="round"
+              <svg viewBox="0 0 24 24" fill="none" stroke="#e0b85c" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7L18 2H6L3 7" />
                 <path d="M9 21v-4a3 3 0 0 1 6 0v4" />
@@ -106,7 +104,7 @@
           </li>
           <li class="lp-feature">
             <div class="lp-feat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3fbf74" stroke-width="2" stroke-linecap="round"
+              <svg viewBox="0 0 24 24" fill="none" stroke="#e0b85c" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">
                 <polyline points="1 4 1 10 7 10" />
                 <polyline points="23 20 23 14 17 14" />
@@ -134,117 +132,113 @@
         <div class="svgContainer">
           <div>
             <svg class="mySVG capi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img"
-              aria-label="Capi el capibara, recepcionista de RoomDesk">
+              aria-label="Capi, el capibara recepcionista de RoomDesk">
+              <defs>
+                <clipPath id="capiClip">
+                  <circle cx="100" cy="100" r="100" />
+                </clipPath>
+              </defs>
+
               <circle id="avatarBgCircle" cx="100" cy="100" r="100" />
 
-              <!-- Cuerpo -->
-              <g class="capi-body">
-                <path class="fur" d="M26,206 C26,168 50,138 100,138 C150,138 174,168 174,206Z" />
-                <path class="fur-dark" fill="none" stroke-width="2.5" stroke-linecap="round" d="M44,186 l4,-6 M154,186 l-4,-6" />
-                <ellipse class="belly" cx="100" cy="200" rx="42" ry="46" />
-                <path class="collar" d="M60,148 Q100,170 140,148" />
-                <g class="key">
-                  <circle cx="100" cy="166" r="5" fill="none" stroke="#e0b04a" stroke-width="3" />
-                  <rect x="98.3" y="170" width="3.4" height="20" rx="1.5" fill="#e0b04a" />
-                  <rect x="101" y="181" width="5" height="3" rx="1" fill="#e0b04a" />
-                  <rect x="101" y="186" width="4" height="3" rx="1" fill="#e0b04a" />
-                </g>
-              </g>
+              <g clip-path="url(#capiClip)">
+                <g class="capi-all">
 
-              <!-- Cabeza (se inclina hacia lo que se escribe) -->
-              <g class="capi-head">
-                <g class="ear earL">
-                  <ellipse class="fur outline" cx="58" cy="42" rx="11" ry="10" />
-                  <ellipse class="fur-dark-fill" cx="59" cy="43" rx="5.5" ry="5" />
-                </g>
-                <g class="ear earR">
-                  <ellipse class="fur outline" cx="142" cy="42" rx="11" ry="10" />
-                  <ellipse class="fur-dark-fill" cx="141" cy="43" rx="5.5" ry="5" />
-                </g>
-                <path class="fur outline"
-                  d="M38,92 C36,52 62,32 100,32 C138,32 164,52 162,92 C164,128 140,148 100,148 C60,148 36,128 38,92Z" />
-                <path class="fur" d="M90,34 l4,-9 l3,7 l5,-8 l2,9 l5,-5 l-1,8Z" />
-                <path class="tuft" d="M90,34 l4,-9 l3,7 l5,-8 l2,9 l5,-5 l-1,8" />
-
-                <ellipse class="cheek" cx="58" cy="104" rx="10" ry="6" />
-                <ellipse class="cheek" cx="142" cy="104" rx="10" ry="6" />
-
-                <!-- Ojos -->
-                <g class="eyes">
-                  <g class="eyes-open">
-                    <g class="eye eyeL">
-                      <ellipse cx="70" cy="82" rx="8" ry="9" fill="#3b2314" />
-                      <circle class="glint" cx="72.5" cy="78.5" r="2.6" fill="#fff" />
-                    </g>
-                    <g class="eye eyeR">
-                      <ellipse cx="130" cy="82" rx="8" ry="9" fill="#3b2314" />
-                      <circle class="glint" cx="132.5" cy="78.5" r="2.6" fill="#fff" />
+                  <!-- Cuerpo, collar y llave -->
+                  <g class="capi-body">
+                    <path class="c-fur" d="M26,218 C26,174 56,150 100,150 C144,150 174,174 174,218 Z" />
+                    <path class="c-cream" d="M66,218 C64,188 80,168 100,168 C120,168 136,188 134,218 Z" />
+                    <path class="c-collar" d="M58,140 Q100,161 142,140 L143,151 Q100,173 57,151 Z" />
+                    <g class="c-key">
+                      <circle cx="100" cy="166" r="5.5" />
+                      <path d="M97.5,171 h5 v18 a2.5,2.5 0 0 1 -5,0 Z" />
+                      <path d="M102.5,178 h5 v3.5 h-5 Z M102.5,184 h4 v3.5 h-4 Z" />
                     </g>
                   </g>
-                  <g class="eyes-happy line">
-                    <path d="M61,84 Q70,73 79,84" />
-                    <path d="M121,84 Q130,73 139,84" />
+
+                  <!-- Cabeza: gira levemente hacia donde mira -->
+                  <g class="capi-head">
+                    <g class="earL">
+                      <ellipse class="c-fur" cx="56" cy="50" rx="9.5" ry="9" />
+                      <ellipse class="c-ear-in" cx="56.5" cy="51" rx="4.5" ry="4.2" />
+                    </g>
+                    <g class="earR">
+                      <ellipse class="c-fur" cx="144" cy="50" rx="9.5" ry="9" />
+                      <ellipse class="c-ear-in" cx="143.5" cy="51" rx="4.5" ry="4.2" />
+                    </g>
+
+                    <path class="c-fur"
+                      d="M100,39 C141,39 158,52 158,82 C158,116 146,146 100,146 C54,146 42,116 42,82 C42,52 59,39 100,39 Z" />
+                    <path class="c-fur c-tuft" d="M89,42 Q92,32 97,38 Q101,29 105,38 Q110,33 112,43" />
+
+                    <ellipse class="c-cheek" cx="58" cy="103" rx="9" ry="5.5" />
+                    <ellipse class="c-cheek" cx="142" cy="103" rx="9" ry="5.5" />
+
+                    <!-- Rasgos: siguen el texto que se escribe -->
+                    <g class="face">
+                      <g class="brows">
+                        <path d="M63,64 Q71,57 81,58" />
+                        <path d="M137,64 Q129,57 119,58" />
+                      </g>
+
+                      <g class="eye eyeL">
+                        <g class="eye-open">
+                          <ellipse cx="73" cy="74" rx="5.8" ry="6.8" />
+                          <circle class="c-shine" cx="71" cy="71.2" r="2.4" />
+                        </g>
+                        <path class="eye-happy" d="M65,77 Q73,67 81,77" />
+                        <path class="eye-closed" d="M65,74 Q73,81 81,74" />
+                      </g>
+                      <g class="eye eyeR">
+                        <g class="eye-open">
+                          <ellipse cx="127" cy="74" rx="5.8" ry="6.8" />
+                          <circle class="c-shine" cx="125" cy="71.2" r="2.4" />
+                        </g>
+                        <path class="eye-happy" d="M119,77 Q127,67 135,77" />
+                        <path class="eye-closed" d="M119,74 Q127,81 135,74" />
+                      </g>
+
+                      <path class="c-snout" d="M100,84 C127,84 138,96 138,114 C138,132 122,140 100,140 C78,140 62,132 62,114 C62,96 73,84 100,84 Z" />
+                      <path class="c-nose"
+                        d="M82,98 C82,88 118,88 118,98 C118,106 109,109 100,109 C91,109 82,106 82,98 Z" />
+                      <ellipse class="c-shine c-nose-shine" cx="92" cy="93.5" rx="4.5" ry="1.8" />
+
+                      <path class="c-line" d="M100,109 V115" />
+                      <path class="mouth mouth-smile c-line" d="M84,114 Q92,124 100,115 Q108,124 116,114" />
+                      <g class="mouth mouth-open">
+                        <path class="c-mouth" d="M86,115 Q100,139 114,115 Q100,120 86,115 Z" />
+                        <ellipse class="c-tongue" cx="100" cy="127.5" rx="6.5" ry="3.8" />
+                      </g>
+                      <path class="mouth mouth-worry c-line" d="M90,125 Q100,116 110,125" />
+                      <path class="mouth mouth-small c-line" d="M93,120 Q100,124 107,120" />
+
+                      <path class="sweat" d="M147,56 C151,63 153,67 150,70.5 C147.5,73 143,72 143,68 C143,64.5 145,61 147,56 Z" />
+                    </g>
                   </g>
-                  <g class="eyes-closed line">
-                    <path d="M61,82 Q70,90 79,82" />
-                    <path d="M121,82 Q130,90 139,82" />
+
+                  <!-- Patas: suben a tapar los ojos con la contraseña -->
+                  <g class="paw pawL">
+                    <path class="c-fur" d="M22,222 C28,176 46,124 56,96 L92,102 C84,136 74,180 72,222 Z" />
+                    <ellipse class="c-paw" cx="73" cy="78" rx="23" ry="18" />
+                    <path class="c-line" d="M61,64 V71 M72,61 V69 M83,63 V70" />
                   </g>
-                  <g class="brows line">
-                    <path class="browL" d="M62,66 Q70,62 78,65" />
-                    <path class="browR" d="M122,65 Q130,62 138,66" />
+                  <g class="paw pawR">
+                    <path class="c-fur" d="M178,222 C172,176 154,124 144,96 L108,102 C116,136 126,180 128,222 Z" />
+                    <ellipse class="c-paw" cx="127" cy="78" rx="23" ry="18" />
+                    <path class="c-line" d="M139,64 V71 M128,61 V69 M117,63 V70" />
+                  </g>
+
+                  <!-- Extras de estado -->
+                  <g class="sparkles">
+                    <path d="M40,58 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 l8,-3 Z" />
+                    <path d="M160,40 l2,5.5 l5.5,2 l-5.5,2 l-2,5.5 l-2,-5.5 l-5.5,-2 l5.5,-2 Z" />
+                    <path d="M162,96 l1.6,4 l4,1.6 l-4,1.6 l-1.6,4 l-1.6,-4 l-4,-1.6 l4,-1.6 Z" />
+                  </g>
+                  <g class="zzz">
+                    <text x="146" y="50">z</text>
+                    <text x="158" y="36">z</text>
                   </g>
                 </g>
-
-                <!-- Hocico, nariz y boca -->
-                <g class="snout">
-                  <path class="muzzle outline"
-                    d="M70,96 C70,76 84,70 100,70 C116,70 130,76 130,96 C138,112 132,140 100,141 C68,140 62,112 70,96Z" />
-                  <path class="nose" d="M83,91 C83,82 117,82 117,91 C117,100 107,103 100,103 C93,103 83,100 83,91Z" />
-                  <ellipse cx="94" cy="92" rx="2" ry="1.4" fill="#3b2314" />
-                  <ellipse cx="106" cy="92" rx="2" ry="1.4" fill="#3b2314" />
-                  <g class="mouth mouth-smile line">
-                    <path d="M100,103 V110" />
-                    <path d="M86,110 Q93,121 100,110 Q107,121 114,110" />
-                  </g>
-                  <g class="mouth mouth-open">
-                    <path d="M100,103 V108" class="line" />
-                    <path d="M86,110 Q100,108 114,110 Q112,130 100,130 Q88,130 86,110Z" fill="#7a2e2e"
-                      stroke="#5a3418" stroke-width="2.5" stroke-linejoin="round" />
-                    <path d="M92,124 Q100,118 108,124 Q104,129 100,129 Q96,129 92,124Z" fill="#e88a7a" />
-                  </g>
-                  <g class="mouth mouth-flat line">
-                    <path d="M100,103 V110" />
-                    <path d="M89,118 Q94,113 100,116 Q106,113 111,118" />
-                  </g>
-                </g>
-                <path class="sweat" d="M156,70 C152,78 152,82 156,82 C160,82 160,78 156,70Z" />
-              </g>
-
-              <!-- Zzz y destellos -->
-              <g class="zzz">
-                <text x="142" y="62">z</text>
-                <text x="154" y="48" font-size="18">Z</text>
-              </g>
-              <g class="sparkles">
-                <path d="M34,52 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 l8,-3Z" />
-                <path d="M166,58 l2,6 l6,2 l-6,2 l-2,6 l-2,-6 l-6,-2 l6,-2Z" />
-              </g>
-
-              <!-- Patas: saludo y tapar los ojos -->
-              <g class="paw-wave">
-                <path class="fur outline" d="M150,210 C150,170 156,140 164,124 L182,130 C178,150 176,180 178,210Z" />
-                <ellipse class="paw outline" cx="173" cy="120" rx="13" ry="15" />
-                <path class="line" d="M167,110 v6 M173,108 v7 M179,110 v6" />
-              </g>
-              <g class="arm armL">
-                <path class="fur outline" d="M36,220 C36,160 50,118 60,94 L86,96 C80,124 70,170 72,220Z" />
-                <ellipse class="paw outline" cx="72" cy="84" rx="21" ry="17" />
-                <path class="line" d="M62,72 v7 M71,69 v8 M80,70 v7" />
-              </g>
-              <g class="arm armR">
-                <path class="fur outline" d="M164,220 C164,160 150,118 140,94 L114,96 C120,124 130,170 128,220Z" />
-                <ellipse class="paw outline" cx="128" cy="84" rx="21" ry="17" />
-                <path class="line" d="M138,72 v7 M129,69 v8 M120,70 v7" />
               </g>
             </svg>
           </div>
