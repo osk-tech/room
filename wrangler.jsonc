@@ -1,0 +1,10 @@
+// Configuración del Worker de Cloudflare que publica roomdesk.lat.
+// Workers Builds corre `npx wrangler deploy` en cada merge a main; sin este
+// archivo el build no sabe qué publicar y roomdesk.lat no se actualiza.
+{
+  "name": "room",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
