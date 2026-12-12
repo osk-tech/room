@@ -3,12 +3,12 @@
    ========================================================================== */
 
 /* ==========================================================================
-   VARIABLES DE DISEÑO (DEFAULT: DARK MODE — Verde Boscoso)
+   VARIABLES DE DISEÑO (DEFAULT: DARK MODE — Bosque + dorado — Capi)
    ========================================================================== */
 :root {
-  --bg-color: #07100a;
-  --blob-1: #2f855a;
-  --blob-2: #86b63c;
+  --bg-color: #0c1d15;
+  --blob-1: #1f5a3d;
+  --blob-2: #c9a24a;
   --blob-opacity: 0.32;
   
   --glass-bg: rgba(255, 255, 255, 0.04);
@@ -20,21 +20,22 @@
   --font-display: 'Sora', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --text-main: #ffffff;
-  --text-sub: #8e8e93;
+  --text-sub: #a9b8a8;
   --input-bg: rgba(255, 255, 255, 0.05);
   --btn-bg: rgba(255, 255, 255, 0.12);
   --btn-border: rgba(255, 255, 255, 0.15);
   --btn-text: #ffffff;
   --btn-hover-bg: #ffffff;
-  --btn-hover-text: #07100a;
+  --btn-hover-text: #0c1d15;
   
-  --accent: #3fbf74;
-  --accent-2: #86b63c;
-  --accent-glow: rgba(63, 191, 116, 0.28);
-  --avatar-circle-bg: #1f5a3c;
+  --accent: #e0b85c;
+  --accent-2: #c9973f;
+  --accent-glow: rgba(224, 184, 92, 0.28);
+  --on-accent: #13261b;
+  --avatar-circle-bg: #14301f;
   
-  --error-color: #ff375f;
-  --error-glow: rgba(255, 55, 95, 0.3);
+  --error-color: #ef4444;
+  --error-glow: rgba(239, 68, 68, 0.3);
 
   --input-line: rgba(255, 255, 255, 0.14);
   --input-line-focus: var(--accent);
@@ -44,9 +45,9 @@
    VARIABLES DE DISEÑO (LIGHT MODE)
    ========================================================================== */
 body.light-mode {
-  --bg-color: #eef4ef;
-  --blob-1: #2f855a;
-  --blob-2: #86b63c;
+  --bg-color: #f5f1e6;
+  --blob-1: #1f5a3d;
+  --blob-2: #c9a24a;
   --blob-opacity: 0.22;
   
   --glass-bg: rgba(255, 255, 255, 0.55);
@@ -55,21 +56,22 @@ body.light-mode {
   --glass-highlight: rgba(255, 255, 255, 0.6);
   
   --text-main: #1c1c1e;
-  --text-sub: #5f6b63;
+  --text-sub: #6b6455;
   --input-bg: rgba(0, 0, 0, 0.04);
-  --btn-bg: #1e7a49;
+  --btn-bg: #8a6414;
   --btn-border: transparent;
   --btn-text: #ffffff;
-  --btn-hover-bg: #1e7a49;
+  --btn-hover-bg: #8a6414;
   --btn-hover-text: #ffffff;
   
-  --accent: #1e7a49;
-  --accent-2: #86b63c;
-  --accent-glow: rgba(30, 122, 73, 0.18);
-  --avatar-circle-bg: #2f6e4b;
+  --accent: #8a6414;
+  --accent-2: #c9973f;
+  --accent-glow: rgba(138, 100, 20, 0.18);
+  --on-accent: #ffffff;
+  --avatar-circle-bg: #efe4c8;
   
-  --error-color: #ff375f;
-  --error-glow: rgba(255, 55, 95, 0.25);
+  --error-color: #ef4444;
+  --error-glow: rgba(239, 68, 68, 0.25);
 
   --input-line: rgba(0, 0, 0, 0.2);
   --input-line-focus: var(--accent);
@@ -196,7 +198,7 @@ body:not(.light-mode) .moon-icon {
 .left-panel {
   width: 300px;
   flex-shrink: 0;
-  background: #0b1a12;
+  background: #0f2419;
   border-right: 1px solid rgba(255, 255, 255, 0.06);
   padding: 2.5rem 2rem;
   display: flex;
@@ -206,14 +208,14 @@ body:not(.light-mode) .moon-icon {
   overflow: hidden;
 }
 
-/* Blobs decorativos del panel (verdes) */
+/* Blobs decorativos del panel (bosque + dorado) */
 .left-panel::before {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle 160px at 15% 20%, rgba(47, 133, 90, 0.22), transparent),
-    radial-gradient(circle 130px at 85% 85%, rgba(134, 182, 60, 0.18), transparent);
+    radial-gradient(circle 160px at 15% 20%, rgba(47, 122, 82, 0.35), transparent),
+    radial-gradient(circle 130px at 85% 85%, rgba(201, 162, 74, 0.18), transparent);
   pointer-events: none;
   z-index: 0;
 }
@@ -237,13 +239,15 @@ body:not(.light-mode) .moon-icon {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #2f855a 0%, #86b63c 100%);
+  background: linear-gradient(135deg, #c9a24a 0%, #e0b85c 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(47, 133, 90, 0.4);
+  box-shadow: 0 4px 14px rgba(201, 162, 74, 0.4);
 }
+
+.lp-brand-gold { color: #e0b85c; }
 
 .lp-brand-icon svg {
   width: 20px;
@@ -263,8 +267,8 @@ body:not(.light-mode) .moon-icon {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(63, 191, 116, 0.1);
-  border: 1px solid rgba(63, 191, 116, 0.24);
+  background: rgba(224, 184, 92, 0.1);
+  border: 1px solid rgba(224, 184, 92, 0.26);
   border-radius: 20px;
   padding: 5px 12px;
   width: fit-content;
@@ -274,13 +278,13 @@ body:not(.light-mode) .moon-icon {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #3fbf74;
+  background: #e0b85c;
   flex-shrink: 0;
 }
 
 .lp-badge span {
   font-size: 0.72rem;
-  color: #6ad69b;
+  color: #e6c77e;
   font-weight: 500;
   font-family: var(--font-sans);
   white-space: nowrap;
@@ -392,7 +396,7 @@ body:not(.light-mode) .moon-icon {
 }
 
 /* ==========================================================================
-   CONTENEDOR DEL AVATAR & PROPIEDADES SVG (CORREGIDO PARA GSAP)
+   CONTENEDOR DEL AVATAR (CAPI)
    ========================================================================== */
 form .svgContainer {
   position: relative;
@@ -404,7 +408,7 @@ form .svgContainer {
   border: 1px solid var(--glass-border);
   box-shadow:
     inset 0 4px 12px rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(63, 191, 116, 0.22),
+    0 0 0 1px rgba(224, 184, 92, 0.22),
     0 0 42px var(--accent-glow);
   overflow: hidden;
   transition: box-shadow 0.4s ease;
@@ -436,83 +440,134 @@ form .svgContainer .mySVG {
 }
 
 /* ==========================================================================
-   CAPI EL CAPIBARA — mascota del login
-   Estados (clases en .mySVG): is-typing, is-cover, is-happy, is-error,
-   is-sleep, is-welcome. La mirada se mueve con variables --lx / --ly.
+   CAPI, EL CAPIBARA — colores y estados
+   La página cambia de estado con clases en el SVG: is-looking, is-covering,
+   is-happy, is-error, is-sleeping. Las posiciones salen de --lx, --ly y --tilt.
    ========================================================================== */
-.capi { --lx: 0px; --ly: 0px; overflow: hidden; }
-.capi * { transform-box: view-box; }
-.capi .fur { fill: #c98a4b; }
-.capi .fur-dark-fill { fill: #8a5530; }
-.capi .fur-dark { stroke: #a8693a; }
-.capi .outline { stroke: #5a3418; stroke-width: 2.5; stroke-linejoin: round; }
-.capi .tuft { fill: none; stroke: #5a3418; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.capi .belly { fill: #f0cf9a; }
-.capi .muzzle { fill: #e9bd85; }
-.capi .nose { fill: #8a5233; stroke: #5a3418; stroke-width: 2; }
-.capi .paw { fill: #a8693a; }
-.capi .cheek { fill: #e88a7a; opacity: 0.55; }
-.capi .collar { fill: none; stroke: #8e2a35; stroke-width: 8; stroke-linecap: round; }
-.capi .line, .capi .line path { fill: none; stroke: #3b2314; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.capi .sweat { fill: #9fd3f0; opacity: 0; transition: opacity .3s ease; }
-.capi .zzz text { fill: #e0b04a; font: 700 14px var(--font-display); }
-.capi .sparkles { fill: #e0b04a; }
-.capi .zzz, .capi .sparkles, .capi .eyes-happy, .capi .eyes-closed,
-.capi .mouth-open, .capi .mouth-flat { opacity: 0; transition: opacity .25s ease; }
+.capi {
+  --c-fur: #c4834a;
+  --c-cream: #f1cf98;
+  --c-snout: #e3ad6f;
+  --c-ear: #8a5328;
+  --c-line: #4a2716;
+  --c-eye: #2e1a10;
+  --c-nose: #6e3f25;
+  --c-collar: #7d2232;
+  --c-gold: #e2b24c;
+  --c-gold-dark: #a8791f;
+  --c-cheek: #e8806f;
+}
 
-/* Movimiento: la cabeza sigue un poco, los ojos y el hocico un poco más */
-.capi .capi-head { transform-origin: 100px 140px; transform: translate(calc(var(--lx) * .35), calc(var(--ly) * .3)); transition: transform .6s cubic-bezier(.2,.9,.3,1); }
-.capi .eyes-open { transform: translate(var(--lx), var(--ly)); transition: transform .5s cubic-bezier(.2,.9,.3,1); }
-.capi .snout { transform: translate(calc(var(--lx) * .5), calc(var(--ly) * .4)); transition: transform .6s cubic-bezier(.2,.9,.3,1); }
-.capi .eye { transform-origin: center 82px; animation: capi-blink 5s infinite; }
-.capi .eyeL { transform-origin: 70px 82px; }
-.capi .eyeR { transform-origin: 130px 82px; }
-@keyframes capi-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.capi .c-fur, .capi .c-cream, .capi .c-snout, .capi .c-nose, .capi .c-collar,
+.capi .c-ear-in, .capi .c-mouth, .capi .c-line, .capi .eye-happy,
+.capi .eye-closed, .capi .brows path {
+  stroke: var(--c-line);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.capi .c-fur { fill: var(--c-fur); }
+.capi .c-cream { fill: var(--c-cream); stroke: none; }
+.capi .c-snout { fill: var(--c-snout); stroke: none; }
+.capi .c-ear-in { fill: var(--c-ear); stroke: none; }
+.capi .c-tuft { stroke-width: 2; }
+.capi .c-cheek { fill: var(--c-cheek); opacity: 0.5; }
+.capi .c-nose { fill: var(--c-nose); stroke-width: 2; }
+.capi .c-shine { fill: #ffffff; }
+.capi .c-nose-shine { opacity: 0.3; }
+.capi .c-line, .capi .eye-happy, .capi .eye-closed, .capi .brows path { fill: none; }
+.capi .c-paw { fill: #a0612f; stroke: var(--c-line); stroke-width: 2.5; }
+.capi .c-collar { fill: var(--c-collar); stroke-width: 2; }
+.capi .c-key { fill: var(--c-gold); stroke: var(--c-gold-dark); stroke-width: 1.2; }
+.capi .c-key circle { fill: none; stroke: var(--c-gold); stroke-width: 3; }
+.capi .eye-open ellipse { fill: var(--c-eye); }
+.capi .c-mouth { fill: #6b2a24; stroke-width: 2; }
+.capi .c-tongue { fill: #e9827a; }
+.capi .sweat { fill: #9ed6f0; stroke: #4f8fb0; stroke-width: 1.2; }
+.capi .sparkles path { fill: var(--c-gold); }
+.capi .zzz text { font: 700 15px var(--font-display); fill: var(--text-sub); }
 
-/* Brazos: escondidos abajo; suben a tapar los ojos */
-.capi .arm { transform: translateY(140px); transition: transform .45s cubic-bezier(.3,1.3,.5,1); }
-.capi .armR { transition-delay: .06s; }
-.capi.is-cover .arm { transform: translateY(0); }
-.capi.is-cover .eyes, .capi.is-cover .brows { opacity: 0; }
-.capi .eyes { transition: opacity .15s ease .15s; }
-.capi.is-cover .mouth-smile { opacity: 0; }
-.capi.is-cover .mouth-flat { opacity: 1; }
+/* Movimiento: los rasgos siguen el cursor del texto; la cabeza se inclina un poco */
+.capi .face,
+.capi .capi-head,
+.capi .paw {
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.capi .face { transform: translate(calc(var(--lx, 0) * 1px), calc(var(--ly, 0) * 1px)); }
+.capi .capi-head { transform-origin: 100px 142px; transform: rotate(calc(var(--tilt, 0) * 1deg)); }
+.capi .earL, .capi .earR { transition: transform 0.4s ease; transform-box: fill-box; transform-origin: center bottom; }
 
-/* Saludo de bienvenida */
-.capi .paw-wave { transform: translateY(110px); transform-origin: 165px 200px; transition: transform .5s cubic-bezier(.3,1.3,.5,1); }
-.capi.is-welcome .paw-wave { transform: translateY(0); animation: capi-wave .5s ease-in-out .5s 3 alternate; }
-@keyframes capi-wave { from { transform: rotate(0); } to { transform: rotate(-10deg); } }
-.capi.is-welcome .mouth-smile, .capi.is-happy .mouth-smile { opacity: 0; }
-.capi.is-welcome .mouth-open, .capi.is-happy .mouth-open { opacity: 1; }
+/* Parpadeo de vez en cuando */
+.capi .eye-open { transform-box: fill-box; transform-origin: center; animation: capi-blink 5.5s infinite; }
+@keyframes capi-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96.5% { transform: scaleY(0.1); }
+}
 
-/* Escribiendo: ojos un poco más grandes y curiosos */
-.capi.is-typing .eye { animation: none; }
-.capi.is-typing .brows { transform: translateY(-3px); transition: transform .3s ease; }
+/* Variantes ocultas hasta que un estado las muestra */
+.capi .eye-happy, .capi .eye-closed, .capi .mouth-open, .capi .mouth-worry,
+.capi .mouth-small, .capi .brows, .capi .sweat, .capi .sparkles, .capi .zzz {
+  opacity: 0;
+}
+.capi .eye-open, .capi .eye-happy, .capi .eye-closed, .capi .mouth,
+.capi .brows, .capi .sweat, .capi .sparkles, .capi .zzz {
+  transition: opacity 0.2s ease;
+}
 
-/* Éxito: ojos felices, boca abierta, destellos y un saltito */
-.capi.is-happy .eyes-open { opacity: 0; }
-.capi.is-happy .eyes-happy, .capi.is-happy .sparkles { opacity: 1; }
-.capi.is-happy { animation: capi-hop .5s ease; }
-@keyframes capi-hop { 40% { transform: translateY(-8px); } }
+/* Patas abajo, fuera del círculo */
+.capi .paw { transform: translateY(165px); }
+.capi .pawR { transition-delay: 0.06s; }
 
-/* Error: cejas preocupadas, boca ondulada, gota de sudor y "no" con la cabeza */
-.capi.is-error .browL { transform: rotate(14deg); transform-origin: 70px 64px; }
-.capi.is-error .browR { transform: rotate(-14deg); transform-origin: 130px 64px; }
-.capi.is-error .mouth-smile { opacity: 0; }
-.capi.is-error .mouth-flat, .capi.is-error .sweat { opacity: 1; }
-.capi.is-error .capi-head { animation: capi-no .5s ease; }
-@keyframes capi-no { 20%, 60% { transform: translateX(-5px) rotate(-3deg); } 40%, 80% { transform: translateX(5px) rotate(3deg); } }
+/* Contraseña: ¡no miro! */
+.capi.is-covering .paw { transform: translateY(0); }
+.capi.is-covering .mouth-smile { opacity: 0; }
+.capi.is-covering .mouth-small { opacity: 1; }
+.capi.is-covering .earL { transform: rotate(-12deg); }
+.capi.is-covering .earR { transform: rotate(12deg); }
 
-/* Dormido: ojos cerrados y zZ flotando */
-.capi.is-sleep .eyes-open, .capi.is-sleep .brows { opacity: 0; }
-.capi.is-sleep .eyes-closed, .capi.is-sleep .zzz { opacity: 1; }
-.capi.is-sleep .capi-head { animation: capi-breathe 3.5s ease-in-out infinite; }
-.capi.is-sleep .zzz { animation: capi-zzz 2.5s ease-in-out infinite; }
-@keyframes capi-breathe { 50% { transform: translateY(3px); } }
-@keyframes capi-zzz { 0% { transform: translateY(4px); } 50% { transform: translateY(-4px); } 100% { transform: translateY(4px); } }
+/* Escribiendo: mira hacia el campo con curiosidad */
+.capi.is-looking .earL { transform: rotate(-6deg); }
+.capi.is-looking .earR { transform: rotate(6deg); }
+
+/* Éxito / bienvenida */
+.capi.is-happy .eye-open, .capi.is-happy .mouth-smile { opacity: 0; }
+.capi.is-happy .eye-happy, .capi.is-happy .mouth-open, .capi.is-happy .sparkles { opacity: 1; }
+.capi.is-happy .sparkles { animation: capi-twinkle 0.9s ease-in-out infinite alternate; }
+.capi.is-happy .capi-all { animation: capi-hop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes capi-twinkle { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes capi-hop {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-7px); }
+  100% { transform: translateY(0); }
+}
+
+/* Error / confundido */
+.capi.is-error .mouth-smile, .capi.is-error .mouth-small { opacity: 0; }
+.capi.is-error .brows, .capi.is-error .sweat, .capi.is-error .mouth-worry { opacity: 1; }
+.capi.is-error .capi-all { animation: capi-shake 0.45s ease-in-out; }
+@keyframes capi-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+/* Dormido cuando nadie lo usa */
+.capi.is-sleeping .eye-open, .capi.is-sleeping .mouth-smile { opacity: 0; }
+.capi.is-sleeping .eye-closed, .capi.is-sleeping .mouth-small, .capi.is-sleeping .zzz { opacity: 1; }
+.capi.is-sleeping .capi-head { transform: rotate(-5deg) translateY(3px); transition-duration: 1.4s; }
+.capi.is-sleeping .zzz text { animation: capi-float 2.4s ease-in-out infinite; }
+.capi.is-sleeping .zzz text + text { animation-delay: 0.6s; }
+@keyframes capi-float {
+  0% { opacity: 0; transform: translateY(6px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .capi *, .capi { animation: none !important; transition-duration: .01s !important; }
+  .capi *, .capi.is-happy .capi-all, .capi.is-error .capi-all {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
 }
 
 /* ==========================================================================
@@ -695,7 +750,7 @@ form button {
   border: none;
   border-radius: 16px;
   font-size: 1.05rem;
-  color: #ffffff;
+  color: var(--on-accent);
   font-weight: 600;
   font-family: var(--font-sans);
   cursor: pointer;

@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const addDays = (s, n) => new Date((dayNumber(s) + n) * 86400000).toISOString().slice(0, 10);
     const fmtDate = s => s ? s.split('-').reverse().join('/') : '—';
 
+    const sum = (list, fn) => list.reduce((t, x) => t + fn(x), 0);
     const money = n => `Q${Number(n).toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -28,19 +29,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // ============================================================
 
     // status: 'Disponible' o 'Mantenimiento'. "Ocupada" se calcula según las reservas.
+    // clean: limpieza de la habitación (housekeeping), independiente de la ocupación.
     let roomsData = [
-        { id: 'r1', number: '101', type: 'Doble', price: 250, status: 'Disponible' },
-        { id: 'r2', number: '102', type: 'Doble', price: 250, status: 'Disponible' },
-        { id: 'r3', number: '103', type: 'Doble', price: 250, status: 'Disponible' },
-        { id: 'r4', number: '201', type: 'Triple', price: 340, status: 'Disponible' },
-        { id: 'r5', number: '202', type: 'Triple', price: 340, status: 'Mantenimiento' },
-        { id: 'r6', number: '301', type: 'Cuádruple', price: 420, status: 'Disponible' },
-        { id: 'r7', number: '302', type: 'Cuádruple', price: 420, status: 'Disponible' },
-        { id: 'r8', number: 'S1', type: 'Suite', price: 580, status: 'Disponible' },
-        { id: 'r9', number: 'Q1', type: 'Quíntuple', price: 500, status: 'Disponible' },
-        { id: 'r10', number: 'D1', type: 'Dorm', price: 95, status: 'Disponible' },
-        { id: 'r11', number: 'D2', type: 'Dorm', price: 95, status: 'Disponible' },
-        { id: 'r12', number: 'SM1', type: 'Semi', price: 160, status: 'Disponible' },
+        { id: 'r1', number: '101', type: 'Doble', price: 250, status: 'Disponible', clean: true },
+        { id: 'r2', number: '102', type: 'Doble', price: 250, status: 'Disponible', clean: false },
+        { id: 'r3', number: '103', type: 'Doble', price: 250, status: 'Disponible', clean: true },
+        { id: 'r4', number: '201', type: 'Triple', price: 340, status: 'Disponible', clean: false },
+        { id: 'r5', number: '202', type: 'Triple', price: 340, status: 'Mantenimiento', clean: false },
+        { id: 'r6', number: '301', type: 'Cuádruple', price: 420, status: 'Disponible', clean: true },
+        { id: 'r7', number: '302', type: 'Cuádruple', price: 420, status: 'Disponible', clean: true },
+        { id: 'r8', number: 'S1', type: 'Suite', price: 580, status: 'Disponible', clean: true },
+        { id: 'r9', number: 'Q1', type: 'Quíntuple', price: 500, status: 'Disponible', clean: true },
+        { id: 'r10', number: 'D1', type: 'Dorm', price: 95, status: 'Disponible', clean: false },
+        { id: 'r11', number: 'D2', type: 'Dorm', price: 95, status: 'Disponible', clean: true },
+        { id: 'r12', number: 'SM1', type: 'Semi', price: 160, status: 'Disponible', clean: true },
     ];
 
     let guestsData = [
@@ -81,6 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const guestOf = r => guestsData.find(g => g.id === r.guestId) || {};
     const roomNumber = r => roomsData.find(x => x.id === r.roomId)?.number || '—';
     const nights = r => daysBetween(r.checkin, r.checkout);
+    const cleanLabel = room => room.clean === false ? 'Sucia' : 'Limpia';
     const stayTotal = r => nights(r) * r.price;
 
     function roomStatus(room) {
@@ -219,6 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const s = roomStatus(room);
         return badge({ Ocupada: 'room-occupied', Mantenimiento: 'room-maint' }[s] || 'room-available', s);
     };
+    const cleanBadge = room => badge(room.clean === false ? 'hk-dirty' : 'hk-clean', cleanLabel(room));
     const channelBadge = c => c.active ? badge('channel', 'Activo') : badge('channel-inactive', 'Inactivo');
     const roomChip = r => `<span class="badge-channel" style="font-weight:700;">${esc(roomNumber(r))}</span>`;
 
@@ -264,8 +268,8 @@ document.addEventListener('DOMContentLoaded', () => {
         Habitaciones: {
             subtitle: 'Inventario, tarifas y disponibilidad.',
             empty: 'No hay habitaciones registradas.',
-            head: ['Nº Habitación', 'Tipología', 'Precio Base', 'Estado Actual', 'Acciones'],
-            rows: () => roomsData.map(r => [r.id, `<td><strong>${esc(r.number)}</strong></td><td>${esc(r.type)}</td><td><strong>${money(r.price)}</strong><span class="cell-subtext">por noche</span></td><td>${roomBadge(r)}</td>${actions(r.id)}`]),
+            head: ['Nº Habitación', 'Tipología', 'Precio Base', 'Estado Actual', 'Limpieza', 'Acciones'],
+            rows: () => roomsData.map(r => [r.id, `<td><strong>${esc(r.number)}</strong></td><td>${esc(r.type)}</td><td><strong>${money(r.price)}</strong><span class="cell-subtext">por noche</span></td><td>${roomBadge(r)}</td><td>${cleanBadge(r)}</td>${actions(r.id)}`]),
         },
         Consumo: {
             subtitle: 'Gastos adicionales y minibar.',
@@ -294,10 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
         $('dashboard-cards-section').style.display = isDashboard ? 'grid' : 'none';
         $('crud-actions-panel').style.display = isDashboard || isReports ? 'none' : 'flex';
 
-        const cards = document.querySelectorAll('.card-number');
-        cards[0].textContent = reservationsData.filter(r => r.status === 'confirmed' && r.checkout >= iso(0)).length;
-        cards[1].textContent = guestsData.length;
-        cards[2].textContent = roomsData.filter(r => roomStatus(r) === 'Disponible').length;
+        if (isDashboard) renderCards();
 
         $('gantt-section').style.display = isDashboard ? 'flex' : 'none';
         if (isDashboard) renderGantt();
@@ -311,6 +312,47 @@ document.addEventListener('DOMContentLoaded', () => {
         $('data-box-title').textContent = s.title || currentSection;
         $('crud-table-container').style.display = 'block';
         fillTable(s, tableHead, tableBody);
+    }
+
+    // ---- Tarjetas del Dashboard ----
+    function setCard(id, number, sub, warn = false) {
+        const card = $(id);
+        card.querySelector('.card-number').textContent = number;
+        const p = card.querySelector('.card-sub');
+        p.textContent = sub;
+        p.classList.toggle('warn', warn);
+    }
+
+    function renderCards() {
+        const today = iso(0);
+        const live = reservationsData.filter(r => r.status !== 'cancelled');
+        const roomOf = r => roomsData.find(x => x.id === r.roomId);
+        const roomList = list => [...new Set(list.map(roomNumber))].join(', ');
+
+        // Ocupación: solo cuentan las habitaciones en servicio.
+        const inService = roomsData.filter(r => r.status !== 'Mantenimiento');
+        const occupied = inService.filter(r => roomStatus(r) === 'Ocupada').length;
+        const maint = roomsData.length - inService.length;
+        const pct = inService.length ? Math.round(occupied * 100 / inService.length) : 0;
+        setCard('card-occupancy', `${pct}%`, `${occupied} de ${inService.length} hab.${maint ? ` · ${maint} en mant.` : ''}`);
+
+        // Llegadas: avisa si la habitación todavía no está limpia.
+        const arrivals = live.filter(r => r.checkin === today);
+        const dirty = arrivals.filter(r => roomOf(r)?.clean === false);
+        setCard('card-arrivals', arrivals.length,
+            dirty.length ? `Hab. ${roomList(dirty)} sin limpiar` : arrivals.length ? `Hab. ${roomList(arrivals)}` : 'Sin llegadas hoy',
+            dirty.length > 0);
+
+        const departures = live.filter(r => r.checkout === today);
+        setCard('card-departures', departures.length, departures.length ? `Hab. ${roomList(departures)}` : 'Sin salidas hoy');
+
+        // Ingresos del mes: noches confirmadas dentro del mes + consumos del mes.
+        const monthStart = `${today.slice(0, 7)}-01`;
+        const monthEnd = addDays(monthStart, new Date(+today.slice(0, 4), +today.slice(5, 7), 0).getDate());
+        const nightsIn = r => Math.max(0, daysBetween(r.checkin > monthStart ? r.checkin : monthStart, r.checkout < monthEnd ? r.checkout : monthEnd));
+        const lodging = sum(reservationsData.filter(r => r.status === 'confirmed'), r => nightsIn(r) * r.price);
+        const extras = sum(billingData.filter(b => b.date >= monthStart && b.date < monthEnd), b => b.amount);
+        setCard('card-revenue', `Q${Math.round(lodging + extras).toLocaleString('es-GT')}`, `Q${Math.round(extras).toLocaleString('es-GT')} en consumos`);
     }
 
     function fillTable(s, head, body) {
@@ -385,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const long = { day: 'numeric', month: 'long', year: 'numeric' };
         $('gantt-range').textContent = `${part(start, { day: 'numeric', month: 'long' })} al ${part(days[GANTT_DAYS - 1], long)}`;
 
-        const cells = days.map(d => `<i class="gantt-cell${dayCls(d)}"></i>`).join('');
+        const cells = days.map(d => `<i class="gantt-cell${dayCls(d)}${d < today ? ' past' : ''}"></i>`).join('');
         const header = `<div class="gantt-row gantt-header"><div class="gantt-room">Habitación</div><div class="gantt-track">${days.map(d =>
             `<div class="gantt-day${dayCls(d)}"><small>${d === today ? 'Hoy' : part(d, { weekday: 'short' })}</small><strong>${part(d, { day: 'numeric' })}</strong></div>`).join('')}</div></div>`;
 
@@ -394,7 +436,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const maint = room.status === 'Mantenimiento';
             const lanes = ganttLanes(reservationsData.filter(r => r.roomId === room.id && r.status !== 'cancelled' && r.checkin < end && r.checkout >= start));
             const bars = lanes.map(l => `<div class="gantt-lane">${l.map((r, i) => ganttBar(r, l[i + 1], start)).join('')}</div>`).join('') || '<div class="gantt-lane"></div>';
-            return `<div class="gantt-row"><div class="gantt-room"><strong>${esc(room.number)}</strong><small>${esc(room.type)}</small></div><div class="gantt-track${maint ? ' maint' : ''}"><div class="gantt-cells" aria-hidden="true">${cells}</div>${maint ? '<span class="gantt-maint">En mantenimiento</span>' : ''}${bars}</div></div>`;
+            const dirty = room.clean === false;
+            const hk = `<button type="button" class="hk-toggle${dirty ? ' dirty' : ''}" data-room-id="${room.id}" title="${dirty ? 'Marcar como limpia' : 'Marcar como sucia'}" aria-label="Habitación ${esc(room.number)}: ${cleanLabel(room).toLowerCase()}. ${dirty ? 'Marcar como limpia' : 'Marcar como sucia'}"><i class="hk-dot${dirty ? ' dirty' : ''}"></i>${cleanLabel(room)}</button>`;
+            return `<div class="gantt-row"><div class="gantt-room"><div class="gantt-room-top"><strong>${esc(room.number)}</strong>${hk}</div><small>${esc(room.type)}</small></div><div class="gantt-track${maint ? ' maint' : ' bookable'}" data-room-id="${room.id}"><div class="gantt-cells" aria-hidden="true">${cells}</div>${maint ? '<span class="gantt-maint">En mantenimiento</span>' : ''}${bars}</div></div>`;
         }).join('') + (roomsData.length ? '' : '<p class="gantt-range">No hay habitaciones registradas.</p>');
     }
 
@@ -406,9 +450,54 @@ document.addEventListener('DOMContentLoaded', () => {
     $('gantt-prev').addEventListener('click', () => moveGantt(ganttOffset - 7));
     $('gantt-next').addEventListener('click', () => moveGantt(ganttOffset + 7));
     $('gantt-today').addEventListener('click', () => moveGantt(-2));
+    // Noche bajo el puntero: cada noche va del mediodía de un día al mediodía del siguiente.
+    function ganttSlot(e) {
+        const track = e.target.closest('.gantt-track[data-room-id]');
+        if (!track || e.target.closest('.gantt-bar')) return null;
+        const rect = track.getBoundingClientRect();
+        const i = Math.floor((e.clientX - rect.left) / rect.width * GANTT_DAYS - 0.5);
+        const night = iso(ganttOffset + i);
+        const room = roomsData.find(r => r.id === track.dataset.roomId);
+        const taken = room.type !== 'Dorm' && reservationsData.some(r => r.roomId === room.id && r.status !== 'cancelled' && r.checkin <= night && night < r.checkout);
+        return { track, i, night, room, taken };
+    }
+
+    const ghost = document.createElement('div');
+    ghost.className = 'gantt-ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.textContent = '+ Reservar';
+
+    $('gantt').addEventListener('mousemove', e => {
+        const slot = ganttSlot(e);
+        if (!slot || slot.i < 0 || slot.i >= GANTT_DAYS - 1 || slot.room.status === 'Mantenimiento' || slot.taken || slot.night < iso(0)) {
+            ghost.remove();
+            return;
+        }
+        ghost.style.left = `${(slot.i + 0.5) * 100 / GANTT_DAYS}%`;
+        ghost.style.width = `${100 / GANTT_DAYS}%`;
+        if (ghost.parentNode !== slot.track) slot.track.appendChild(ghost);
+    });
+    $('gantt').addEventListener('mouseleave', () => ghost.remove());
+
     $('gantt').addEventListener('click', e => {
+        const hk = e.target.closest('.hk-toggle');
+        if (hk) {
+            const room = roomsData.find(r => r.id === hk.dataset.roomId);
+            room.clean = room.clean === false;
+            render();
+            showToast(`Habitación ${room.number} marcada como ${cleanLabel(room).toLowerCase()}`, room.clean ? 'success' : 'info');
+            return;
+        }
         const bar = e.target.closest('.gantt-bar');
-        if (bar) openDetail(findRecord(bar.dataset.recordId));
+        if (bar) return openDetail(findRecord(bar.dataset.recordId));
+
+        const slot = ganttSlot(e);
+        if (!slot || slot.i < 0) return;
+        if (slot.room.status === 'Mantenimiento') return showToast(`La habitación ${slot.room.number} está en mantenimiento.`, 'warning');
+        if (slot.night < iso(0)) return showToast('No se pueden crear reservas en fechas pasadas.', 'warning');
+        if (slot.taken) return;
+        ghost.remove();
+        openModal({ roomId: slot.room.id, price: slot.room.price, checkin: slot.night, checkout: addDays(slot.night, 1) });
     });
 
     function listFor(section) {
@@ -472,7 +561,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     item('Reservaciones', stays.map(x => `Hab. ${esc(roomNumber(x))}: ${fmtDate(x.checkin)} al ${fmtDate(x.checkout)} (${statusNames[x.status].toLowerCase()})`).join('<br>') || 'Ninguna', true)];
             },
             Habitaciones: () => ['Ficha de Habitación',
-                item('Número', esc(r.number)) + item('Tipología', esc(r.type)) + item('Precio por Noche', money(r.price)) + item('Estado Actual', roomBadge(r))],
+                item('Número', esc(r.number)) + item('Tipología', esc(r.type)) + item('Precio por Noche', money(r.price)) + item('Estado Actual', roomBadge(r)) + item('Limpieza', cleanBadge(r))],
             'Config. Canal': () => ['Ficha del Canal',
                 item('Nombre', esc(r.name)) + item('Estado', channelBadge(r))],
             Consumo: () => ['Detalle del Consumo',
@@ -505,7 +594,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 input('input-guest-name', 'Nombre Completo', 'text', v.name) + input('input-guest-email', 'Correo Electrónico', 'email', v.email) + input('input-guest-phone', 'Teléfono (opcional)', 'tel', v.phone),
             Habitaciones: () =>
                 row(input('input-room-number', 'Número', 'text', v.number), select('input-room-type', 'Tipo', same(['Doble', 'Triple', 'Cuádruple', 'Quíntuple', 'Suite', 'Semi', 'Dorm']), v.type)) +
-                row(input('input-room-price', 'Precio/Noche (Q)', 'number', v.price, priceAttrs), select('input-room-status', 'Estado', [['Disponible', 'En servicio'], ['Mantenimiento', 'Mantenimiento']], v.status)),
+                row(input('input-room-price', 'Precio/Noche (Q)', 'number', v.price, priceAttrs), select('input-room-status', 'Estado', [['Disponible', 'En servicio'], ['Mantenimiento', 'Mantenimiento']], v.status)) +
+                select('input-room-clean', 'Limpieza', [['1', 'Limpia'], ['0', 'Sucia']], v.clean === false ? '0' : '1'),
             'Config. Canal': () =>
                 row(input('input-channel-name', 'Nombre', 'text', v.name), select('input-channel-active', 'Estado', [['1', 'Activo'], ['0', 'Inactivo']], v.active === false ? '0' : '1')),
             Consumo: () =>
@@ -514,12 +604,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 row(input('input-consumption-amount', 'Monto (Q)', 'number', v.amount, priceAttrs), input('input-consumption-date', 'Fecha', 'date', v.date || iso(0))),
         };
         fields.innerHTML = forms[kind()]();
-        recordIdInput.value = r ? r.id : '';
+        recordIdInput.value = r?.id || '';
         $('input-room')?.addEventListener('change', e => {
             const room = roomsData.find(x => x.id === e.target.value);
             if (room) $('input-price').value = room.price;
         });
-        showModal(r ? 'Editar Registro' : 'Añadir Registro', false);
+        showModal(r?.id ? 'Editar Registro' : kind() === 'Reservaciones' ? 'Nueva Reservación' : 'Añadir Registro', false);
         fields.querySelector('input, select')?.focus();
     }
 
@@ -533,7 +623,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let data;
 
         if (kind() === 'Habitaciones') {
-            data = { number: val('input-room-number'), type: val('input-room-type'), price: num('input-room-price'), status: val('input-room-status') };
+            data = { number: val('input-room-number'), type: val('input-room-type'), price: num('input-room-price'), status: val('input-room-status'), clean: val('input-room-clean') === '1' };
             need('input-room-number', 'Ingresá el número de habitación.');
             positive('input-room-price');
             if (roomsData.some(r => r.id !== id && r.number.toLowerCase() === data.number.toLowerCase())) errors['input-room-number'] = 'Ya existe una habitación con ese número.';
@@ -608,7 +698,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // 8. REPORTES — PDF generado en el navegador con jsPDF
     // ============================================================
     const reportNames = { reservations: 'Reservaciones', occupancy: 'Ocupación', guests: 'Huéspedes', revenue: 'Ingresos', consumptions: 'Consumos', channels: 'Canales' };
-    const sum = (list, fn) => list.reduce((t, x) => t + fn(x), 0);
 
     // Devuelve { headers, rows, total, note }. Las columnas que terminan en "*" son numéricas.
     function buildReport(type, from, to) {
