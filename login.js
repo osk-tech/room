@@ -268,7 +268,7 @@ loginForm.addEventListener('submit', (e) => {
   const pass = password.value;
 
   if (!user || !pass) {
-    showLoginError('Por favor completa todos los campos');
+    showLoginError('Por favor complete todos los campos');
     return;
   }
 
@@ -283,6 +283,14 @@ loginForm.addEventListener('submit', (e) => {
   try { sessionStorage.setItem('roomdesk_demo_session', '1'); } catch (err) { }
   uncoverEyes();
   showLoginSuccess('admin');
+});
+
+// Botón "Completar por mí": llena los datos de la demo
+document.querySelector('#fillDemo')?.addEventListener('click', () => {
+  email.value = DEMO_USER;
+  email.parentElement.classList.add('focusWithText');
+  password.value = DEMO_PASS;
+  document.querySelector('#login').focus();
 });
 
 // ==========================================================================
