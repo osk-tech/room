@@ -465,8 +465,8 @@ form .svgContainer .mySVG {
 .capi .eyes-open { transform: translate(var(--lx), var(--ly)); transition: transform .5s cubic-bezier(.2,.9,.3,1); }
 .capi .snout { transform: translate(calc(var(--lx) * .5), calc(var(--ly) * .4)); transition: transform .6s cubic-bezier(.2,.9,.3,1); }
 .capi .eye { transform-origin: center 82px; animation: capi-blink 5s infinite; }
-.capi .eyeL { transform-origin: 70px 82px; }
-.capi .eyeR { transform-origin: 130px 82px; }
+.capi .eyeL { transform-origin: 61px 82px; }
+.capi .eyeR { transform-origin: 139px 82px; }
 @keyframes capi-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 
 /* Brazos: escondidos abajo; suben a tapar los ojos */
@@ -496,8 +496,8 @@ form .svgContainer .mySVG {
 @keyframes capi-hop { 40% { transform: translateY(-8px); } }
 
 /* Error: cejas preocupadas, boca ondulada, gota de sudor y "no" con la cabeza */
-.capi.is-error .browL { transform: rotate(14deg); transform-origin: 70px 64px; }
-.capi.is-error .browR { transform: rotate(-14deg); transform-origin: 130px 64px; }
+.capi.is-error .browL { transform: rotate(14deg); transform-origin: 61px 64px; }
+.capi.is-error .browR { transform: rotate(-14deg); transform-origin: 139px 64px; }
 .capi.is-error .mouth-smile { opacity: 0; }
 .capi.is-error .mouth-flat, .capi.is-error .sweat { opacity: 1; }
 .capi.is-error .capi-head { animation: capi-no .5s ease; }
