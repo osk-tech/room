@@ -17,6 +17,13 @@
 
 <body>
 
+  <!-- Video de fondo: pozas de Semuc Champey (sin audio, en bucle) -->
+  <video class="bg-video" id="bgVideo" autoplay muted loop playsinline preload="auto"
+    poster="media/semuc-poster.jpg" aria-hidden="true" tabindex="-1">
+    <source src="media/semuc.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
   <!-- Botón de cambio de tema con accesibilidad mejorada -->
   <button class="theme-toggle-btn" id="themeToggle" aria-label="Cambiar tema de color"
     title="Cambiar entre tema claro y oscuro" type="button">
