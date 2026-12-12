@@ -1,5 +1,5 @@
 // ==========================================================================
-// LOGIN DE LA DEMO — Capi, el capibara recepcionista
+// LOGIN DE LA DEMO — Capi el Capibara, recepcionista de RoomDesk
 // ==========================================================================
 const DEMO_USER = 'admin';
 const DEMO_PASS = '1234';
@@ -12,111 +12,143 @@ const password = document.querySelector('#password');
 const loginForm = document.querySelector('#loginForm');
 const themeToggleBtn = document.querySelector('#themeToggle');
 const togglePasswordBtn = document.querySelector('#toggle-password');
-const capi = document.querySelector('.capi');
+const mySVG = document.querySelector('.mySVG');
 
 // ==========================================================================
 // 2. ESTADOS DE CAPI
-// Cada estado es una clase en el SVG (is-looking, is-covering, is-happy,
-// is-error, is-sleeping); el CSS de login.css hace el resto.
+// Cada estado es una clase CSS en el SVG (ver login.css):
+// is-welcome, is-typing, is-cover, is-happy, is-error, is-sleep
 // ==========================================================================
-const setState = (name, on) => capi.classList.toggle(`is-${name}`, on);
+const MAX_LOOK_X = 6;   // px que se mueven los ojos a los lados
+const MAX_LOOK_Y = 4;   // px que se mueven hacia arriba/abajo
+const SLEEP_AFTER = 20000; // ms sin actividad para que Capi se duerma
 
-// Reinicia un estado aunque ya estuviera activo, para repetir su animación.
-function replayState(name, ms) {
-  setState(name, false);
-  void capi.getBoundingClientRect();
-  setState(name, true);
-  clearTimeout(replayState[name]);
-  if (ms) replayState[name] = setTimeout(() => setState(name, false), ms);
+function setState(name, on) {
+  mySVG.classList.toggle(name, on);
 }
 
-function setLook(lx, ly, tilt) {
-  capi.style.setProperty('--lx', lx.toFixed(2));
-  capi.style.setProperty('--ly', ly.toFixed(2));
-  capi.style.setProperty('--tilt', tilt.toFixed(2));
+function look(x, y) {
+  mySVG.style.setProperty('--lx', `${x}px`);
+  mySVG.style.setProperty('--ly', `${y}px`);
 }
 
-// Mira el cursor del campo de usuario: mide el texto hasta el cursor con un canvas.
-const measure = document.createElement('canvas').getContext('2d');
+/** Calcula hacia dónde está el cursor de texto del campo de usuario y mira ahí. */
 function lookAtCaret() {
+  const mirror = document.createElement('span');
   const style = getComputedStyle(email);
-  measure.font = style.font;
-  const textWidth = measure.measureText(email.value.slice(0, email.selectionEnd ?? email.value.length)).width;
+  mirror.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font:${style.font};letter-spacing:${style.letterSpacing}`;
+  mirror.textContent = email.value.substring(0, email.selectionEnd ?? email.value.length);
+  document.body.appendChild(mirror);
+  const textWidth = mirror.getBoundingClientRect().width;
+  mirror.remove();
+
   const field = email.getBoundingClientRect();
-  const caretX = field.left + parseFloat(style.paddingLeft) + textWidth - email.scrollLeft;
-  const box = capi.getBoundingClientRect();
-  const dx = Math.max(-1, Math.min(1, (caretX - (box.left + box.width / 2)) / (field.width / 2)));
-  setLook(dx * 7, 4, dx * 4);
+  const svg = mySVG.getBoundingClientRect();
+  const caretX = field.left + parseFloat(style.paddingLeft || 0) + Math.min(textWidth, field.width) - email.scrollLeft;
+  const caretY = field.top + field.height / 2;
+  const cx = svg.left + svg.width / 2;
+  const cy = svg.top + svg.height * 0.42;
+  const angle = Math.atan2(caretY - cy, caretX - cx);
+  const reach = Math.min(1, Math.hypot(caretX - cx, caretY - cy) / 160);
+  look(Math.cos(angle) * MAX_LOOK_X * reach, Math.sin(angle) * MAX_LOOK_Y);
 }
 
-const resetLook = () => setLook(0, 0, 0);
-const coverEyes = () => setState('covering', true);
-const uncoverEyes = () => setState('covering', false);
+function coverEyes() { setState('is-cover', true); }
+function uncoverEyes() { setState('is-cover', false); }
 
-// Se duerme tras un rato sin uso; cualquier movimiento lo despierta.
-const SLEEP_AFTER = 15000;
+// Saludo al entrar
+setState('is-welcome', true);
+setTimeout(() => setState('is-welcome', false), 2600);
+
+// Se duerme si nadie lo atiende; cualquier actividad lo despierta
 let sleepTimer;
 function wake() {
-  setState('sleeping', false);
+  setState('is-sleep', false);
   clearTimeout(sleepTimer);
   sleepTimer = setTimeout(() => {
-    if (document.activeElement !== email && document.activeElement !== password) setState('sleeping', true);
+    if (document.activeElement !== email && document.activeElement !== password) {
+      look(0, 0);
+      setState('is-sleep', true);
+    }
   }, SLEEP_AFTER);
 }
-['pointermove', 'pointerdown', 'keydown', 'focusin'].forEach(ev => document.addEventListener(ev, wake, { passive: true }));
+['pointermove', 'keydown', 'pointerdown', 'focusin'].forEach((ev) =>
+  document.addEventListener(ev, wake, { passive: true }));
+wake();
 
 // ==========================================================================
 // 3. EVENTOS DE LOS CAMPOS
 // ==========================================================================
-email.addEventListener('focus', e => {
-  e.target.parentElement.classList.add('focusWithText');
-  setState('looking', true);
+function onEmailInput() {
   lookAtCaret();
-});
-email.addEventListener('input', lookAtCaret);
-email.addEventListener('keyup', lookAtCaret);
-email.addEventListener('click', lookAtCaret);
-email.addEventListener('blur', e => {
-  if (e.target.value === '') e.target.parentElement.classList.remove('focusWithText');
-  setState('looking', false);
-  resetLook();
-});
+  // Si escribe el usuario correcto, Capi sonríe con la boca abierta
+  setState('is-welcome', email.value.trim().toLowerCase() === DEMO_USER);
+}
 
-password.addEventListener('focus', () => {
-  // Con la contraseña visible, Capi puede mirar.
+function onEmailFocus(e) {
+  e.target.parentElement.classList.add('focusWithText');
+  setState('is-typing', true);
+  lookAtCaret();
+}
+
+function onEmailBlur(e) {
+  if (e.target.value === '') {
+    e.target.parentElement.classList.remove('focusWithText');
+  }
+  setState('is-typing', false);
+  setState('is-welcome', false);
+  look(0, 0);
+}
+
+function onPasswordFocus() {
+  // Con la contraseña visible Capi sigue mirando.
   if (password.type === 'password') coverEyes();
-});
-password.addEventListener('blur', event => {
-  // El botón del ojo es parte del mismo control: si el foco pasa a él, seguir tapado.
+}
+
+function onPasswordBlur(event) {
+  // El botón del ojo forma parte del mismo control: mantener los ojos cubiertos
+  // cuando el foco pasa del campo al botón mediante teclado.
   if (event.relatedTarget === togglePasswordBtn) return;
   uncoverEyes();
-});
+}
+
+function onTogglePasswordBlur(event) {
+  if (event.relatedTarget !== password) uncoverEyes();
+}
+
+email.addEventListener('focus', onEmailFocus);
+email.addEventListener('blur', onEmailBlur);
+email.addEventListener('input', onEmailInput);
+email.addEventListener('click', lookAtCaret);
+email.addEventListener('keyup', lookAtCaret);
+password.addEventListener('focus', onPasswordFocus);
+password.addEventListener('blur', onPasswordBlur);
 
 // ==========================================================================
-// 4. MOSTRAR / OCULTAR CONTRASEÑA
+// 4. MOSTRAR/OCULTAR CONTRASEÑA
 // ==========================================================================
-// Mantener el foco en el campo al pulsar el botón con mouse o pantalla táctil.
-togglePasswordBtn?.addEventListener('pointerdown', event => event.preventDefault());
-togglePasswordBtn?.addEventListener('blur', event => {
-  if (event.relatedTarget !== password) uncoverEyes();
+
+// Mantener el foco en el campo al pulsar el botón con ratón o pantalla táctil.
+togglePasswordBtn?.addEventListener('pointerdown', (event) => {
+  event.preventDefault();
 });
+togglePasswordBtn?.addEventListener('blur', onTogglePasswordBlur);
+
 togglePasswordBtn?.addEventListener('click', () => {
   const isHidden = password.type === 'password';
   password.type = isHidden ? 'text' : 'password';
-  // Contraseña visible: Capi destapa los ojos; oculta: vuelve a taparlos.
+
+  // Al mostrar la contraseña Capi baja las patas; al ocultarla vuelve a taparse.
   if (isHidden) uncoverEyes(); else coverEyes();
 
-  togglePasswordBtn.querySelector('.eye-show').style.display = isHidden ? 'none' : 'block';
-  togglePasswordBtn.querySelector('.eye-hide').style.display = isHidden ? 'block' : 'none';
+  const show = togglePasswordBtn.querySelector('.eye-show');
+  const hide = togglePasswordBtn.querySelector('.eye-hide');
+  if (show) show.style.display = isHidden ? 'none' : 'block';
+  if (hide) hide.style.display = isHidden ? 'block' : 'none';
+
   togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Ocultar contraseña' : 'Mostrar contraseña');
   togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
 });
-
-// ==========================================================================
-// 5. BIENVENIDA: Capi saluda al abrir la página
-// ==========================================================================
-replayState('happy', 1400);
-wake();
 
 // ==========================================================================
 // 6. CONMUTADOR DE TEMAS (LIGHT/DARK MODE)
@@ -172,14 +204,17 @@ function showLoginError(message) {
     const submitBtn = document.querySelector('#login');
     submitBtn.parentElement.appendChild(errorMsg);
     
-    // Capi se confunde
-    replayState('error', 2200);
+    // Capi se preocupa (reiniciar la clase para repetir la animación)
+    setState('is-error', false);
+    void mySVG.getBoundingClientRect();
+    setState('is-error', true);
     
     // Limpiar después de 3 segundos
     clearTimeout(showLoginError.timer);
     showLoginError.timer = setTimeout(() => {
         email.classList.remove('error');
         password.classList.remove('error');
+        setState('is-error', false);
         if (errorMsg.parentElement) {
             errorMsg.remove();
         }
@@ -216,14 +251,14 @@ function showLoginSuccess(userName) {
     submitBtn.disabled = true;
     submitBtn.textContent = 'Iniciando sesión...';
     
-    // Capi celebra
-    setState('error', false);
-    setState('happy', true);
+    // Capi celebra el check-in
+    setState('is-error', false);
+    setState('is-happy', true);
     
     // Redirigir al dashboard
     setTimeout(() => {
         window.location.href = 'panel.html';
-    }, 1100);
+    }, 1400);
 }
 
 loginForm.addEventListener('submit', (e) => {
