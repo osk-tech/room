@@ -925,3 +925,27 @@ form button.demo-fill {
   outline-offset: 2px;
   border-radius: 6px;
 }
+
+/* Volver a la presentación (arriba a la izquierda, frente al botón de tema) */
+.back-link {
+  position: absolute;
+  top: calc(20px + env(safe-area-inset-top));
+  left: calc(20px + env(safe-area-inset-left));
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 16px 0 10px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-main);
+  font: 500 0.85rem var(--font-sans);
+  text-decoration: none;
+}
+.back-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.back-link:hover { border-color: var(--accent); color: var(--accent); }
+.back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

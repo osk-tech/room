@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description"
+    content="Versión de prueba de RoomDesk, sistema de gestión hotelera. Entre con usuario admin y clave 1234.">
+  <title>Entrar a la demo · RoomDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+
+  <script defer src="login.js"></script>
+</head>
+
+<body>
+
+  <!-- Volver a la presentación de RoomDesk -->
+  <a class="back-link" href="./">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    Volver a RoomDesk
+  </a>
+
+  <!-- Botón de cambio de tema con accesibilidad mejorada -->
+  <button class="theme-toggle-btn" id="themeToggle" aria-label="Cambiar tema de color"
+    title="Cambiar entre tema claro y oscuro" type="button">
+    <!-- Icono del sol -->
+    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="12.78" x2="5.64" y2="11.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+
+    <!-- Icono de la luna -->
+    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+
+  <!-- Split layout: panel izquierdo + form derecho -->
+  <div class="split-layout">
+
+    <!-- Panel izquierdo de presentación -->
+    <div class="left-panel" aria-hidden="true">
+      <div class="lp-inner">
+
+        <!-- Brand -->
+        <div class="lp-brand">
+          <div class="lp-brand-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#13261b" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17a8 8 0 0 1 16 0" />
+              <line x1="2.5" y1="17" x2="21.5" y2="17" />
+              <line x1="12" y1="9" x2="12" y2="6.5" />
+              <line x1="10" y1="6" x2="14" y2="6" />
+              <line x1="4" y1="20" x2="20" y2="20" />
+            </svg>
+          </div>
+          <span class="lp-brand-name">Room<span class="lp-brand-gold">Desk</span></span>
+        </div>
+
+        <!-- Badge -->
+        <div class="lp-badge">
+          <span class="lp-badge-dot"></span>
+          <span>Sistema de gestión hotelera</span>
+        </div>
+
+        <!-- Tagline -->
+        <p class="lp-tagline">
+          Administre su propiedad, reservas<br>y canales de venta desde un solo lugar.
+        </p>
+
+        <!-- Features -->
+        <ul class="lp-features" role="list">
+          <li class="lp-feature">
+            <div class="lp-feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#e0b85c" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <div class="lp-feat-text">
+              <span class="lp-feat-title">Reservas en tiempo real</span>
+              <span class="lp-feat-sub">Gantt visual · llegadas · salidas · in-house</span>
+            </div>
+          </li>
+          <li class="lp-feature">
+            <div class="lp-feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#e0b85c" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7L18 2H6L3 7" />
+                <path d="M9 21v-4a3 3 0 0 1 6 0v4" />
+              </svg>
+            </div>
+            <div class="lp-feat-text">
+              <span class="lp-feat-title">Multi-propiedad</span>
+              <span class="lp-feat-sub">Hotel Ejemplo · Hostal Ejemplo</span>
+            </div>
+          </li>
+          <li class="lp-feature">
+            <div class="lp-feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#e0b85c" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10" />
+                <polyline points="23 20 23 14 17 14" />
+                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15" />
+              </svg>
+            </div>
+            <div class="lp-feat-text">
+              <span class="lp-feat-title">Conexión con Booking.com y Airbnb <span class="lp-soon">Próximamente</span></span>
+              <span class="lp-feat-sub">Todavía no disponible en esta versión</span>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Footer -->
+        <p class="lp-footer">© 2026 Kawoq · RoomDesk v1</p>
+
+      </div>
+    </div>
+
+    <!-- Formulario de login sin lógica inline -->
+    <form id="loginForm" novalidate>
+      <div class="wrapper-inner" style="width: 100%;">
+
+        <!-- Contenedor del avatar SVG -->
+        <div class="svgContainer">
+          <div>
+            <svg class="mySVG capi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img"
+              aria-label="Capi el capibara, recepcionista de RoomDesk">
+              <circle id="avatarBgCircle" cx="100" cy="100" r="100" />
+
+              <!-- Cuerpo -->
+              <g class="capi-body">
+                <path class="fur" d="M26,206 C26,168 50,138 100,138 C150,138 174,168 174,206Z" />
+                <path class="fur-dark" fill="none" stroke-width="2.5" stroke-linecap="round" d="M44,186 l4,-6 M154,186 l-4,-6" />
+                <ellipse class="belly" cx="100" cy="200" rx="42" ry="46" />
+                <path class="collar" d="M60,148 Q100,170 140,148" />
+                <g class="key">
+                  <circle cx="100" cy="166" r="5" fill="none" stroke="#e0b04a" stroke-width="3" />
+                  <rect x="98.3" y="170" width="3.4" height="20" rx="1.5" fill="#e0b04a" />
+                  <rect x="101" y="181" width="5" height="3" rx="1" fill="#e0b04a" />
+                  <rect x="101" y="186" width="4" height="3" rx="1" fill="#e0b04a" />
+                </g>
+              </g>
+
+              <!-- Cabeza (se inclina hacia lo que se escribe) -->
+              <g class="capi-head">
+                <g class="ear earL">
+                  <ellipse class="fur outline" cx="58" cy="42" rx="11" ry="10" />
+                  <ellipse class="fur-dark-fill" cx="59" cy="43" rx="5.5" ry="5" />
+                </g>
+                <g class="ear earR">
+                  <ellipse class="fur outline" cx="142" cy="42" rx="11" ry="10" />
+                  <ellipse class="fur-dark-fill" cx="141" cy="43" rx="5.5" ry="5" />
+                </g>
+                <path class="fur outline"
+                  d="M38,92 C36,52 62,32 100,32 C138,32 164,52 162,92 C164,128 140,148 100,148 C60,148 36,128 38,92Z" />
+                <path class="fur" d="M90,34 l4,-9 l3,7 l5,-8 l2,9 l5,-5 l-1,8Z" />
+                <path class="tuft" d="M90,34 l4,-9 l3,7 l5,-8 l2,9 l5,-5 l-1,8" />
+
+                <ellipse class="cheek" cx="58" cy="104" rx="10" ry="6" />
+                <ellipse class="cheek" cx="142" cy="104" rx="10" ry="6" />
+
+                <!-- Ojos -->
+                <g class="eyes">
+                  <g class="eyes-open">
+                    <g class="eye eyeL">
+                      <ellipse cx="70" cy="82" rx="8" ry="9" fill="#3b2314" />
+                      <circle class="glint" cx="72.5" cy="78.5" r="2.6" fill="#fff" />
+                    </g>
+                    <g class="eye eyeR">
+                      <ellipse cx="130" cy="82" rx="8" ry="9" fill="#3b2314" />
+                      <circle class="glint" cx="132.5" cy="78.5" r="2.6" fill="#fff" />
+                    </g>
+                  </g>
+                  <g class="eyes-happy line">
+                    <path d="M61,84 Q70,73 79,84" />
+                    <path d="M121,84 Q130,73 139,84" />
+                  </g>
+                  <g class="eyes-closed line">
+                    <path d="M61,82 Q70,90 79,82" />
+                    <path d="M121,82 Q130,90 139,82" />
+                  </g>
+                  <g class="brows line">
+                    <path class="browL" d="M62,66 Q70,62 78,65" />
+                    <path class="browR" d="M122,65 Q130,62 138,66" />
+                  </g>
+                </g>
+
+                <!-- Hocico, nariz y boca -->
+                <g class="snout">
+                  <path class="muzzle outline"
+                    d="M70,96 C70,76 84,70 100,70 C116,70 130,76 130,96 C138,112 132,140 100,141 C68,140 62,112 70,96Z" />
+                  <path class="nose" d="M83,91 C83,82 117,82 117,91 C117,100 107,103 100,103 C93,103 83,100 83,91Z" />
+                  <ellipse cx="94" cy="92" rx="2" ry="1.4" fill="#3b2314" />
+                  <ellipse cx="106" cy="92" rx="2" ry="1.4" fill="#3b2314" />
+                  <g class="mouth mouth-smile line">
+                    <path d="M100,103 V110" />
+                    <path d="M86,110 Q93,121 100,110 Q107,121 114,110" />
+                  </g>
+                  <g class="mouth mouth-open">
+                    <path d="M100,103 V108" class="line" />
+                    <path d="M86,110 Q100,108 114,110 Q112,130 100,130 Q88,130 86,110Z" fill="#7a2e2e"
+                      stroke="#5a3418" stroke-width="2.5" stroke-linejoin="round" />
+                    <path d="M92,124 Q100,118 108,124 Q104,129 100,129 Q96,129 92,124Z" fill="#e88a7a" />
+                  </g>
+                  <g class="mouth mouth-flat line">
+                    <path d="M100,103 V110" />
+                    <path d="M89,118 Q94,113 100,116 Q106,113 111,118" />
+                  </g>
+                </g>
+                <path class="sweat" d="M156,70 C152,78 152,82 156,82 C160,82 160,78 156,70Z" />
+              </g>
+
+              <!-- Zzz y destellos -->
+              <!-- Dibujadas con trazos (no texto) y ocultas por defecto: si el CSS
+                   no carga, no aparece una "z Z" suelta junto a Capi -->
+              <g class="zzz" opacity="0" aria-hidden="true">
+                <path d="M138,52 h9 l-9,10 h9" />
+                <path d="M151,34 h13 l-13,14 h13" />
+              </g>
+              <g class="sparkles">
+                <path d="M34,52 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 l8,-3Z" />
+                <path d="M166,58 l2,6 l6,2 l-6,2 l-2,6 l-2,-6 l-6,-2 l6,-2Z" />
+              </g>
+
+              <!-- Patas: saludo y tapar los ojos -->
+              <g class="paw-wave">
+                <path class="fur outline" d="M150,210 C150,170 156,140 164,124 L182,130 C178,150 176,180 178,210Z" />
+                <ellipse class="paw outline" cx="173" cy="120" rx="13" ry="15" />
+                <path class="line" d="M167,110 v6 M173,108 v7 M179,110 v6" />
+              </g>
+              <g class="arm armL">
+                <path class="fur outline" d="M36,220 C36,160 50,118 60,94 L86,96 C80,124 70,170 72,220Z" />
+                <ellipse class="paw outline" cx="72" cy="84" rx="21" ry="17" />
+                <path class="line" d="M62,72 v7 M71,69 v8 M80,70 v7" />
+              </g>
+              <g class="arm armR">
+                <path class="fur outline" d="M164,220 C164,160 150,118 140,94 L114,96 C120,124 130,170 128,220Z" />
+                <ellipse class="paw outline" cx="128" cy="84" rx="21" ry="17" />
+                <path class="line" d="M138,72 v7 M129,69 v8 M120,70 v7" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Campo de email -->
+        <div class="inputGroup inputGroup1">
+          <label for="email">Usuario</label>
+          <input type="text" id="email" class="email" maxlength="256" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="demoHint" />
+        </div>
+        <!-- Campo de contraseña -->
+        <div class="inputGroup inputGroup2">
+          <label for="password">Contraseña</label>
+          <div class="password-wrap">
+            <input type="password" id="password" class="password" autocomplete="current-password" aria-describedby="demoHint" />
+            <button type="button" id="toggle-password" class="toggle-password" aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg class="eye-show" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="eye-hide" viewBox="0 0 24 24" style="display:none;" aria-hidden="true" focusable="false">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Botón de envío -->
+        <div class="inputGroup inputGroup3">
+          <button type="submit" id="login">Iniciar sesión</button>
+        </div>
+
+        <!-- Datos de acceso de la demo -->
+        <div class="demo-hint" id="demoHint">
+          <p>Demo: usuario <strong>admin</strong>, clave <strong>1234</strong></p>
+          <button type="button" id="fillDemo" class="demo-fill">Completar por mí</button>
+        </div>
+
+        <!-- Ayuda -->
+        <p class="login-help">
+          <a href="https://wa.me/50230038471?text=Hola%2C%20necesito%20ayuda%20para%20entrar%20a%20la%20demo%20de%20RoomDesk" target="_blank" rel="noopener">¿Olvidó su contraseña o necesita ayuda?</a>
+        </p>
+
+        <!-- Contacto -->
+        <div class="contact">
+          <p class="contact-title">¿Le interesa RoomDesk para su hotel?</p>
+          <a class="contact-wa" href="https://wa.me/50230038471?text=Hola%2C%20vi%20la%20demo%20de%20RoomDesk%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+            Escríbanos por WhatsApp
+          </a>
+          <a class="contact-site" href="./#paquetes">Vea los paquetes y precios</a>
+        </div>
+
+      </div>
+    </form>
+
+  </div><!-- /split-layout -->
+
+  <!-- Contenedor de referencia para seguimiento ocular (usado por JavaScript) -->
+  <div class="reference-div" id="reference-div" aria-hidden="true"></div>
+
+</body>
+
+</html>

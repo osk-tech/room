@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('logout-btn').addEventListener('click', async () => {
         if (!await confirmAction('Los cambios que hizo en la demo se van a perder.', { title: '¿Cerrar sesión?', okText: 'Cerrar sesión' })) return;
         try { sessionStorage.removeItem('roomdesk_demo_session'); } catch (e) { }
-        window.location.href = 'index.html';
+        window.location.href = 'login.html';
     });
 
     // ============================================================

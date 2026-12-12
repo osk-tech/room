@@ -4,309 +4,253 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RoomDesk · Sistema de reservas para hoteles en Guatemala</title>
   <meta name="description"
-    content="Versión de prueba de RoomDesk, sistema de gestión hotelera. Entre con usuario admin y clave 1234.">
-  <title>RoomDesk — Versión de prueba</title>
+    content="RoomDesk: calendario de habitaciones, huéspedes y reservas directas para hoteles y hostales pequeños de Guatemala. Desde Q600 al mes. Pruebe la demo gratis.">
+  <meta name="theme-color" content="#0c1d15">
+  <link rel="icon" href="capi.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="login.css">
-
-  <script defer src="login.js"></script>
+  <link rel="stylesheet" href="landing.css">
 </head>
 
 <body>
 
-  <!-- Botón de cambio de tema con accesibilidad mejorada -->
-  <button class="theme-toggle-btn" id="themeToggle" aria-label="Cambiar tema de color"
-    title="Cambiar entre tema claro y oscuro" type="button">
-    <!-- Icono del sol -->
-    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="5"></circle>
-      <line x1="12" y1="1" x2="12" y2="3"></line>
-      <line x1="12" y1="21" x2="12" y2="23"></line>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-      <line x1="1" y1="12" x2="3" y2="12"></line>
-      <line x1="21" y1="12" x2="23" y2="12"></line>
-      <line x1="4.22" y1="12.78" x2="5.64" y2="11.36"></line>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-    </svg>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
-    <!-- Icono de la luna -->
-    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-    </svg>
-  </button>
-
-  <!-- Split layout: panel izquierdo + form derecho -->
-  <div class="split-layout">
-
-    <!-- Panel izquierdo de presentación -->
-    <div class="left-panel" aria-hidden="true">
-      <div class="lp-inner">
-
-        <!-- Brand -->
-        <div class="lp-brand">
-          <div class="lp-brand-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#13261b" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 17a8 8 0 0 1 16 0" />
-              <line x1="2.5" y1="17" x2="21.5" y2="17" />
-              <line x1="12" y1="9" x2="12" y2="6.5" />
-              <line x1="10" y1="6" x2="14" y2="6" />
-              <line x1="4" y1="20" x2="20" y2="20" />
-            </svg>
-          </div>
-          <span class="lp-brand-name">Room<span class="lp-brand-gold">Desk</span></span>
-        </div>
-
-        <!-- Badge -->
-        <div class="lp-badge">
-          <span class="lp-badge-dot"></span>
-          <span>Sistema de gestión hotelera</span>
-        </div>
-
-        <!-- Tagline -->
-        <p class="lp-tagline">
-          Administre su propiedad, reservas<br>y canales de venta desde un solo lugar.
-        </p>
-
-        <!-- Features -->
-        <ul class="lp-features" role="list">
-          <li class="lp-feature">
-            <div class="lp-feat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#e0b85c" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-            </div>
-            <div class="lp-feat-text">
-              <span class="lp-feat-title">Reservas en tiempo real</span>
-              <span class="lp-feat-sub">Gantt visual · llegadas · salidas · in-house</span>
-            </div>
-          </li>
-          <li class="lp-feature">
-            <div class="lp-feat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#e0b85c" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7L18 2H6L3 7" />
-                <path d="M9 21v-4a3 3 0 0 1 6 0v4" />
-              </svg>
-            </div>
-            <div class="lp-feat-text">
-              <span class="lp-feat-title">Multi-propiedad</span>
-              <span class="lp-feat-sub">Hotel Ejemplo · Hostal Ejemplo</span>
-            </div>
-          </li>
-          <li class="lp-feature">
-            <div class="lp-feat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#e0b85c" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <polyline points="1 4 1 10 7 10" />
-                <polyline points="23 20 23 14 17 14" />
-                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15" />
-              </svg>
-            </div>
-            <div class="lp-feat-text">
-              <span class="lp-feat-title">Conexión con Booking.com y Airbnb <span class="lp-soon">Próximamente</span></span>
-              <span class="lp-feat-sub">Todavía no disponible en esta versión</span>
-            </div>
-          </li>
-        </ul>
-
-        <!-- Footer -->
-        <p class="lp-footer">© 2026 Kawoq · RoomDesk v1</p>
-
-      </div>
+  <!-- Barra superior -->
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./" aria-label="RoomDesk, inicio">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#13261b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17a8 8 0 0 1 16 0" /><line x1="2.5" y1="17" x2="21.5" y2="17" />
+            <line x1="12" y1="9" x2="12" y2="6.5" /><line x1="10" y1="6" x2="14" y2="6" /><line x1="4" y1="20" x2="20" y2="20" />
+          </svg>
+        </span>
+        <span>Room<span class="gold">Desk</span></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#fundador">Fundador</a>
+        <a href="https://kawoq.lat">Kawoq</a>
+      </nav>
+      <a class="btn btn-gold btn-sm" href="login.html">Probar la demo</a>
     </div>
+  </header>
 
-    <!-- Formulario de login sin lógica inline -->
-    <form id="loginForm" novalidate>
-      <div class="wrapper-inner" style="width: 100%;">
+  <main id="contenido">
 
-        <!-- Contenedor del avatar SVG -->
-        <div class="svgContainer">
-          <div>
-            <svg class="mySVG capi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img"
-              aria-label="Capi el capibara, recepcionista de RoomDesk">
-              <circle id="avatarBgCircle" cx="100" cy="100" r="100" />
-
-              <!-- Cuerpo -->
-              <g class="capi-body">
-                <path class="fur" d="M26,206 C26,168 50,138 100,138 C150,138 174,168 174,206Z" />
-                <path class="fur-dark" fill="none" stroke-width="2.5" stroke-linecap="round" d="M44,186 l4,-6 M154,186 l-4,-6" />
-                <ellipse class="belly" cx="100" cy="200" rx="42" ry="46" />
-                <path class="collar" d="M60,148 Q100,170 140,148" />
-                <g class="key">
-                  <circle cx="100" cy="166" r="5" fill="none" stroke="#e0b04a" stroke-width="3" />
-                  <rect x="98.3" y="170" width="3.4" height="20" rx="1.5" fill="#e0b04a" />
-                  <rect x="101" y="181" width="5" height="3" rx="1" fill="#e0b04a" />
-                  <rect x="101" y="186" width="4" height="3" rx="1" fill="#e0b04a" />
-                </g>
-              </g>
-
-              <!-- Cabeza (se inclina hacia lo que se escribe) -->
-              <g class="capi-head">
-                <g class="ear earL">
-                  <ellipse class="fur outline" cx="58" cy="42" rx="11" ry="10" />
-                  <ellipse class="fur-dark-fill" cx="59" cy="43" rx="5.5" ry="5" />
-                </g>
-                <g class="ear earR">
-                  <ellipse class="fur outline" cx="142" cy="42" rx="11" ry="10" />
-                  <ellipse class="fur-dark-fill" cx="141" cy="43" rx="5.5" ry="5" />
-                </g>
-                <path class="fur outline"
-                  d="M38,92 C36,52 62,32 100,32 C138,32 164,52 162,92 C164,128 140,148 100,148 C60,148 36,128 38,92Z" />
-                <path class="fur" d="M90,34 l4,-9 l3,7 l5,-8 l2,9 l5,-5 l-1,8Z" />
-                <path class="tuft" d="M90,34 l4,-9 l3,7 l5,-8 l2,9 l5,-5 l-1,8" />
-
-                <ellipse class="cheek" cx="58" cy="104" rx="10" ry="6" />
-                <ellipse class="cheek" cx="142" cy="104" rx="10" ry="6" />
-
-                <!-- Ojos -->
-                <g class="eyes">
-                  <g class="eyes-open">
-                    <g class="eye eyeL">
-                      <ellipse cx="70" cy="82" rx="8" ry="9" fill="#3b2314" />
-                      <circle class="glint" cx="72.5" cy="78.5" r="2.6" fill="#fff" />
-                    </g>
-                    <g class="eye eyeR">
-                      <ellipse cx="130" cy="82" rx="8" ry="9" fill="#3b2314" />
-                      <circle class="glint" cx="132.5" cy="78.5" r="2.6" fill="#fff" />
-                    </g>
-                  </g>
-                  <g class="eyes-happy line">
-                    <path d="M61,84 Q70,73 79,84" />
-                    <path d="M121,84 Q130,73 139,84" />
-                  </g>
-                  <g class="eyes-closed line">
-                    <path d="M61,82 Q70,90 79,82" />
-                    <path d="M121,82 Q130,90 139,82" />
-                  </g>
-                  <g class="brows line">
-                    <path class="browL" d="M62,66 Q70,62 78,65" />
-                    <path class="browR" d="M122,65 Q130,62 138,66" />
-                  </g>
-                </g>
-
-                <!-- Hocico, nariz y boca -->
-                <g class="snout">
-                  <path class="muzzle outline"
-                    d="M70,96 C70,76 84,70 100,70 C116,70 130,76 130,96 C138,112 132,140 100,141 C68,140 62,112 70,96Z" />
-                  <path class="nose" d="M83,91 C83,82 117,82 117,91 C117,100 107,103 100,103 C93,103 83,100 83,91Z" />
-                  <ellipse cx="94" cy="92" rx="2" ry="1.4" fill="#3b2314" />
-                  <ellipse cx="106" cy="92" rx="2" ry="1.4" fill="#3b2314" />
-                  <g class="mouth mouth-smile line">
-                    <path d="M100,103 V110" />
-                    <path d="M86,110 Q93,121 100,110 Q107,121 114,110" />
-                  </g>
-                  <g class="mouth mouth-open">
-                    <path d="M100,103 V108" class="line" />
-                    <path d="M86,110 Q100,108 114,110 Q112,130 100,130 Q88,130 86,110Z" fill="#7a2e2e"
-                      stroke="#5a3418" stroke-width="2.5" stroke-linejoin="round" />
-                    <path d="M92,124 Q100,118 108,124 Q104,129 100,129 Q96,129 92,124Z" fill="#e88a7a" />
-                  </g>
-                  <g class="mouth mouth-flat line">
-                    <path d="M100,103 V110" />
-                    <path d="M89,118 Q94,113 100,116 Q106,113 111,118" />
-                  </g>
-                </g>
-                <path class="sweat" d="M156,70 C152,78 152,82 156,82 C160,82 160,78 156,70Z" />
-              </g>
-
-              <!-- Zzz y destellos -->
-              <!-- Dibujadas con trazos (no texto) y ocultas por defecto: si el CSS
-                   no carga, no aparece una "z Z" suelta junto a Capi -->
-              <g class="zzz" opacity="0" aria-hidden="true">
-                <path d="M138,52 h9 l-9,10 h9" />
-                <path d="M151,34 h13 l-13,14 h13" />
-              </g>
-              <g class="sparkles">
-                <path d="M34,52 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 l8,-3Z" />
-                <path d="M166,58 l2,6 l6,2 l-6,2 l-2,6 l-2,-6 l-6,-2 l6,-2Z" />
-              </g>
-
-              <!-- Patas: saludo y tapar los ojos -->
-              <g class="paw-wave">
-                <path class="fur outline" d="M150,210 C150,170 156,140 164,124 L182,130 C178,150 176,180 178,210Z" />
-                <ellipse class="paw outline" cx="173" cy="120" rx="13" ry="15" />
-                <path class="line" d="M167,110 v6 M173,108 v7 M179,110 v6" />
-              </g>
-              <g class="arm armL">
-                <path class="fur outline" d="M36,220 C36,160 50,118 60,94 L86,96 C80,124 70,170 72,220Z" />
-                <ellipse class="paw outline" cx="72" cy="84" rx="21" ry="17" />
-                <path class="line" d="M62,72 v7 M71,69 v8 M80,70 v7" />
-              </g>
-              <g class="arm armR">
-                <path class="fur outline" d="M164,220 C164,160 150,118 140,94 L114,96 C120,124 130,170 128,220Z" />
-                <ellipse class="paw outline" cx="128" cy="84" rx="21" ry="17" />
-                <path class="line" d="M138,72 v7 M129,69 v8 M120,70 v7" />
-              </g>
-            </svg>
+    <!-- Portada -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <span class="pill"><span class="dot"></span>Beta abierta · Hecho en Guatemala</span>
+          <h1>Deje el cuaderno.<br>Use <span class="gold">RoomDesk</span>.</h1>
+          <p class="lead">El sistema de reservas para hoteles y hostales pequeños. Vea todas sus habitaciones en un calendario, ordene a sus huéspedes y reciba reservas directas desde su página.</p>
+          <div class="cta">
+            <a class="btn btn-gold" href="login.html">Probar la demo gratis</a>
+            <a class="btn btn-ghost" href="#paquetes">Ver paquetes y precios</a>
           </div>
+          <p class="cred">Para entrar a la demo: usuario <b>admin</b>, clave <b>1234</b></p>
         </div>
-
-        <!-- Campo de email -->
-        <div class="inputGroup inputGroup1">
-          <label for="email">Usuario</label>
-          <input type="text" id="email" class="email" maxlength="256" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="demoHint" />
+        <div class="hero-art">
+          <img src="capi.svg" alt="Capi el capibara, recepcionista de RoomDesk" width="260" height="260">
         </div>
-        <!-- Campo de contraseña -->
-        <div class="inputGroup inputGroup2">
-          <label for="password">Contraseña</label>
-          <div class="password-wrap">
-            <input type="password" id="password" class="password" autocomplete="current-password" aria-describedby="demoHint" />
-            <button type="button" id="toggle-password" class="toggle-password" aria-label="Mostrar contraseña" aria-pressed="false">
-              <svg class="eye-show" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-              <svg class="eye-hide" viewBox="0 0 24 24" style="display:none;" aria-hidden="true" focusable="false">
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
-                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-                <line x1="1" y1="1" x2="23" y2="23"></line>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Botón de envío -->
-        <div class="inputGroup inputGroup3">
-          <button type="submit" id="login">Iniciar sesión</button>
-        </div>
-
-        <!-- Datos de acceso de la demo -->
-        <div class="demo-hint" id="demoHint">
-          <p>Demo: usuario <strong>admin</strong>, clave <strong>1234</strong></p>
-          <button type="button" id="fillDemo" class="demo-fill">Completar por mí</button>
-        </div>
-
-        <!-- Ayuda -->
-        <p class="login-help">
-          <a href="https://wa.me/50230038471?text=Hola%2C%20necesito%20ayuda%20para%20entrar%20a%20la%20demo%20de%20RoomDesk" target="_blank" rel="noopener">¿Olvidó su contraseña o necesita ayuda?</a>
-        </p>
-
-        <!-- Contacto -->
-        <div class="contact">
-          <p class="contact-title">¿Le interesa RoomDesk para su hotel?</p>
-          <a class="contact-wa" href="https://wa.me/50230038471?text=Hola%2C%20vi%20la%20demo%20de%20RoomDesk%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
-            Escríbanos por WhatsApp
-          </a>
-          <a class="contact-site" href="https://kawoq.lat/roomdesk/" target="_blank" rel="noopener">Vea los planes en kawoq.lat</a>
-        </div>
-
       </div>
-    </form>
+    </section>
 
-  </div><!-- /split-layout -->
+    <!-- Funciones -->
+    <section class="sec" id="funciones">
+      <div class="wrap">
+        <div class="head">
+          <h2>Lo que resuelve cada día</h2>
+          <p>Lo que hoy anota en un cuaderno o en un Excel, en un solo lugar.</p>
+        </div>
+        <div class="grid3">
+          <article class="card feat">
+            <h3>Ocupación a la vista</h3>
+            <p>Un calendario con cada habitación, para saber de un vistazo qué está libre.</p>
+          </article>
+          <article class="card feat">
+            <h3>Huéspedes ordenados</h3>
+            <p>Los datos y las reservas de cada huésped en un solo lugar.</p>
+          </article>
+          <article class="card feat">
+            <h3>Reservas directas</h3>
+            <p>Su página muestra la disponibilidad en tiempo real y le reservan sin comisiones.</p>
+          </article>
+          <article class="card feat">
+            <h3>Confirmación automática</h3>
+            <p>El huésped recibe un correo de confirmación sin que usted lo escriba.</p>
+          </article>
+          <article class="card feat">
+            <h3>Consulta en línea</h3>
+            <p>El huésped puede revisar su reserva cuando quiera.</p>
+          </article>
+          <article class="card feat">
+            <h3>Funciona sin internet</h3>
+            <p>Siga registrando. Se sincroniza cuando vuelve la conexión.</p>
+          </article>
+        </div>
+        <div class="card soon-card">
+          <span class="soon">Próximamente</span>
+          <p><b>Conexión con Booking.com y Airbnb.</b> Todavía no está disponible. La activaremos cuando esté probada.</p>
+        </div>
+      </div>
+    </section>
 
-  <!-- Contenedor de referencia para seguimiento ocular (usado por JavaScript) -->
-  <div class="reference-div" id="reference-div" aria-hidden="true"></div>
+    <!-- Demo -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="card demo">
+          <div>
+            <h2>Pruébelo usted mismo</h2>
+            <p>Entre al sistema completo como lo usaría en su hotel: calendario, huéspedes, reservas y reportes. Todo es de ejemplo, así que puede tocar lo que quiera.</p>
+          </div>
+          <div class="demo-act">
+            <dl class="cred-box">
+              <div><dt>Usuario</dt><dd>admin</dd></div>
+              <div><dt>Clave</dt><dd>1234</dd></div>
+            </dl>
+            <a class="btn btn-gold" href="login.html">Entrar a la demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beta Personalizada -->
+    <section class="sec" id="personalizada">
+      <div class="wrap">
+        <div class="head">
+          <span class="pill">Beta Personalizada</span>
+          <h2>Se lo presentamos en vivo, en su negocio</h2>
+          <p>Antes de contratar, vamos a su hotel u hostal y le mostramos RoomDesk con sus propias habitaciones y tarifas.</p>
+        </div>
+        <ol class="steps">
+          <li class="card"><b>1. Lo visitamos</b><span>Acordamos el día y la hora por WhatsApp y llegamos a su negocio.</span></li>
+          <li class="card"><b>2. Presentación en vivo</b><span>Cargamos sus habitaciones y tarifas, y le mostramos el calendario, los huéspedes y las reservas con sus datos.</span></li>
+          <li class="card"><b>3. Lo prueba con su equipo</b><span>Le dejamos RoomDesk configurado para su negocio y lo acompañamos por WhatsApp.</span></li>
+        </ol>
+        <div class="center">
+          <a class="btn btn-wa" href="https://wa.me/50230038471?text=Hola%20Kawoq%2C%20quiero%20la%20Beta%20Personalizada%20de%20RoomDesk" target="_blank" rel="noopener">Pedir la Beta Personalizada</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paquetes -->
+    <section class="sec" id="paquetes">
+      <div class="wrap">
+        <div class="head">
+          <h2>Elija su paquete</h2>
+          <p>Suscripción mensual, según lo que su negocio necesita. RoomDesk está en beta: seguimos agregando funciones.</p>
+        </div>
+        <div class="grid3 plans">
+          <article class="card plan">
+            <h3>Esencial</h3>
+            <p class="price">Q600 <small>al mes</small></p>
+            <p class="note">Para dejar el cuaderno.</p>
+            <ul>
+              <li>Calendario de ocupación por habitación</li>
+              <li>Huéspedes y reservas en un solo lugar</li>
+              <li>Sigue funcionando sin internet</li>
+              <li class="later">Conexión con Booking.com y Airbnb <span class="soon">Próximamente</span></li>
+            </ul>
+            <a class="btn btn-ghost" href="https://wa.me/50230038471?text=Hola%20Kawoq%2C%20me%20interesa%20RoomDesk%20Esencial" target="_blank" rel="noopener">Quiero el Esencial</a>
+          </article>
+          <article class="card plan">
+            <h3>Profesional</h3>
+            <p class="price">Q750 <small>al mes</small></p>
+            <p class="note">Para recibir reservas directas.</p>
+            <ul>
+              <li>Todo lo de Esencial</li>
+              <li>Reservas desde su página en tiempo real</li>
+              <li>Correo de confirmación automático</li>
+              <li>El huésped consulta su reserva en línea</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://wa.me/50230038471?text=Hola%20Kawoq%2C%20me%20interesa%20RoomDesk%20Profesional" target="_blank" rel="noopener">Quiero el Profesional</a>
+          </article>
+          <article class="card plan featured">
+            <h3>Premium</h3>
+            <p class="price">Q1,200 <small>al mes</small></p>
+            <p class="note">Con el cuidado de su página incluido.</p>
+            <ul>
+              <li>Todo lo de Profesional</li>
+              <li>Hosting y dominio incluidos mientras siga suscrito</li>
+              <li>1 cambio al mes en su página</li>
+              <li>Atención prioritaria por WhatsApp</li>
+            </ul>
+            <a class="btn btn-gold" href="https://wa.me/50230038471?text=Hola%20Kawoq%2C%20me%20interesa%20RoomDesk%20Premium" target="_blank" rel="noopener">Quiero el Premium</a>
+          </article>
+        </div>
+        <p class="plans-foot">Antes de contratar cualquier paquete, se lo presentamos en vivo en su negocio.</p>
+        <div class="card multi">
+          <div>
+            <h3>¿Tiene más de una propiedad?</h3>
+            <p>Cada propiedad lleva su propio paquete. Si son del mismo dueño, desde la segunda tiene <b>30% de descuento</b>.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://wa.me/50230038471?text=Hola%20Kawoq%2C%20tengo%20m%C3%A1s%20de%20una%20propiedad%20y%20me%20interesa%20RoomDesk" target="_blank" rel="noopener">Cotizar varias propiedades</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fundador -->
+    <section class="sec" id="fundador">
+      <div class="wrap">
+        <div class="card fund">
+          <div>
+            <span class="pill">Clientes fundadores</span>
+            <h2>RoomDesk Fundador</h2>
+            <p class="price">Q12,000 <small>pago único</small></p>
+            <p>Su página web, sus reservas directas y el sistema para administrar su hotel, instalados y funcionando. Nosotros lo configuramos y le enseñamos a usarlo.</p>
+            <a class="btn btn-gold" href="https://wa.me/50230038471?text=Hola%20Kawoq%2C%20me%20interesa%20RoomDesk%20Fundador" target="_blank" rel="noopener">Quiero ser fundador</a>
+          </div>
+          <div>
+            <ul>
+              <li>Página web integrada con RoomDesk</li>
+              <li>Motor de reservas: le reservan desde su página en tiempo real</li>
+              <li>Sistema para administrar habitaciones, huéspedes y reservas</li>
+              <li>Implementación: cargamos sus habitaciones y tarifas</li>
+              <li>Capacitación para usted y su equipo</li>
+              <li>1 mes de mensualidad gratis</li>
+            </ul>
+            <dl class="fund-g">
+              <div><dt>Mensualidad congelada</dt><dd>Después del mes gratis, su mensualidad no sube mientras siga con nosotros.</dd></div>
+              <div><dt>Booking.com y Airbnb</dt><dd>Se conectan cuando estén probadas, con una fecha clara en su contrato.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="final">
+          <h2>Desde Q600 al mes</h2>
+          <p>¿No sabe cuál le conviene? Escríbanos y le ayudamos a elegir.</p>
+          <div class="cta center">
+            <a class="btn btn-wa" href="https://wa.me/50230038471?text=Hola%20Kawoq%2C%20vi%20RoomDesk%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">Escríbanos por WhatsApp</a>
+            <a class="btn btn-ghost" href="login.html">Probar la demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>RoomDesk es un producto de <a href="https://kawoq.lat">Kawoq</a>. Hecho en Guatemala.</p>
+      <nav aria-label="Pie de página">
+        <a href="https://kawoq.lat">← Volver a kawoq.lat</a>
+        <a href="https://wa.me/50230038471?text=Hola%20Kawoq%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="login.html">Demo</a>
+      </nav>
+    </div>
+  </footer>
 
 </body>
 

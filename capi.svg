@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<style>
+.fur{fill:#c98a4b}.fur-dark-fill{fill:#8a5530}.fur-dark{stroke:#a8693a}
+.outline{stroke:#5a3418;stroke-width:2.5;stroke-linejoin:round}
+.tuft{fill:none;stroke:#5a3418;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.belly{fill:#f0cf9a}.muzzle{fill:#e9bd85}.nose{fill:#8a5233;stroke:#5a3418;stroke-width:2}
+.paw{fill:#a8693a}.cheek{fill:#e88a7a;opacity:.55}
+.collar{fill:none;stroke:#8e2a35;stroke-width:8;stroke-linecap:round}
+.line,.line path{fill:none;stroke:#3b2314;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sparkles{fill:#e0b04a}
+</style>
+<clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath>
+<g clip-path="url(#c)">
+              <circle cx="100" cy="100" r="100" fill="#1f4a33"/>
+              <g class="capi-body">
+                <path class="fur" d="M26,206 C26,168 50,138 100,138 C150,138 174,168 174,206Z" />
+                <path class="fur-dark" fill="none" stroke-width="2.5" stroke-linecap="round" d="M44,186 l4,-6 M154,186 l-4,-6" />
+                <ellipse class="belly" cx="100" cy="200" rx="42" ry="46" />
+                <path class="collar" d="M60,148 Q100,170 140,148" />
+                <g class="key">
+                  <circle cx="100" cy="166" r="5" fill="none" stroke="#e0b04a" stroke-width="3" />
+                  <rect x="98.3" y="170" width="3.4" height="20" rx="1.5" fill="#e0b04a" />
+                  <rect x="101" y="181" width="5" height="3" rx="1" fill="#e0b04a" />
+                  <rect x="101" y="186" width="4" height="3" rx="1" fill="#e0b04a" />
+                </g>
+              </g>
+              <g class="capi-head">
+                <g class="ear earL">
+                  <ellipse class="fur outline" cx="58" cy="42" rx="11" ry="10" />
+                  <ellipse class="fur-dark-fill" cx="59" cy="43" rx="5.5" ry="5" />
+                </g>
+                <g class="ear earR">
+                  <ellipse class="fur outline" cx="142" cy="42" rx="11" ry="10" />
+                  <ellipse class="fur-dark-fill" cx="141" cy="43" rx="5.5" ry="5" />
+                </g>
+                <path class="fur outline"
+                  d="M38,92 C36,52 62,32 100,32 C138,32 164,52 162,92 C164,128 140,148 100,148 C60,148 36,128 38,92Z" />
+                <path class="fur" d="M90,34 l4,-9 l3,7 l5,-8 l2,9 l5,-5 l-1,8Z" />
+                <path class="tuft" d="M90,34 l4,-9 l3,7 l5,-8 l2,9 l5,-5 l-1,8" />
+
+                <ellipse class="cheek" cx="58" cy="104" rx="10" ry="6" />
+                <ellipse class="cheek" cx="142" cy="104" rx="10" ry="6" />
+                <g class="eyes">
+                  <g class="eyes-open">
+                    <g class="eye eyeL">
+                      <ellipse cx="70" cy="82" rx="8" ry="9" fill="#3b2314" />
+                      <circle class="glint" cx="72.5" cy="78.5" r="2.6" fill="#fff" />
+                    </g>
+                    <g class="eye eyeR">
+                      <ellipse cx="130" cy="82" rx="8" ry="9" fill="#3b2314" />
+                      <circle class="glint" cx="132.5" cy="78.5" r="2.6" fill="#fff" />
+                    </g>
+                  </g>
+                </g>
+                <g class="snout">
+                  <path class="muzzle outline"
+                    d="M70,96 C70,76 84,70 100,70 C116,70 130,76 130,96 C138,112 132,140 100,141 C68,140 62,112 70,96Z" />
+                  <path class="nose" d="M83,91 C83,82 117,82 117,91 C117,100 107,103 100,103 C93,103 83,100 83,91Z" />
+                  <ellipse cx="94" cy="92" rx="2" ry="1.4" fill="#3b2314" />
+                  <ellipse cx="106" cy="92" rx="2" ry="1.4" fill="#3b2314" />
+                  <g class="mouth mouth-smile line">
+                    <path d="M100,103 V110" />
+                    <path d="M86,110 Q93,121 100,110 Q107,121 114,110" />
+                  </g>
+                </g>
+              </g>
+              <g class="sparkles">
+                <path d="M34,52 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 l8,-3Z" />
+                <path d="M166,58 l2,6 l6,2 l-6,2 l-2,6 l-2,-6 l-6,-2 l6,-2Z" />
+              </g>
+              <g class="paw-wave">
+                <path class="fur outline" d="M150,210 C150,170 156,140 164,124 L182,130 C178,150 176,180 178,210Z" />
+                <ellipse class="paw outline" cx="173" cy="120" rx="13" ry="15" />
+                <path class="line" d="M167,110 v6 M173,108 v7 M179,110 v6" />
+              </g>
+            </g>
+</svg>
