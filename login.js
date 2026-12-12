@@ -296,3 +296,18 @@ password.addEventListener('keydown', (e) => {
     loginForm.requestSubmit();
   }
 });
+
+// ==========================================================================
+// VIDEO DE FONDO — se pausa si el usuario prefiere menos movimiento
+// ==========================================================================
+(function () {
+  const bgVideo = document.querySelector('#bgVideo');
+  if (!bgVideo) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const apply = () => {
+    if (reduce.matches) bgVideo.pause();
+    else bgVideo.play().catch(() => {});
+  };
+  apply();
+  reduce.addEventListener?.('change', apply);
+})();
