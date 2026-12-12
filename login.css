@@ -31,7 +31,7 @@
   --accent: #3fbf74;
   --accent-2: #86b63c;
   --accent-glow: rgba(63, 191, 116, 0.28);
-  --avatar-circle-bg: #0e2017;
+  --avatar-circle-bg: #1f5a3c;
   
   --error-color: #ff375f;
   --error-glow: rgba(255, 55, 95, 0.3);
@@ -66,7 +66,7 @@ body.light-mode {
   --accent: #1e7a49;
   --accent-2: #86b63c;
   --accent-glow: rgba(30, 122, 73, 0.18);
-  --avatar-circle-bg: #e1efe5;
+  --avatar-circle-bg: #2f6e4b;
   
   --error-color: #ff375f;
   --error-glow: rgba(255, 55, 95, 0.25);
@@ -435,13 +435,84 @@ form .svgContainer .mySVG {
   transition: fill 0.4s ease;
 }
 
-/* Puntos de pivote para animaciones GSAP de los brazos */
-form .svgContainer .armL {
-  transform-origin: top left;
-}
+/* ==========================================================================
+   CAPI EL CAPIBARA — mascota del login
+   Estados (clases en .mySVG): is-typing, is-cover, is-happy, is-error,
+   is-sleep, is-welcome. La mirada se mueve con variables --lx / --ly.
+   ========================================================================== */
+.capi { --lx: 0px; --ly: 0px; overflow: hidden; }
+.capi * { transform-box: view-box; }
+.capi .fur { fill: #c98a4b; }
+.capi .fur-dark-fill { fill: #8a5530; }
+.capi .fur-dark { stroke: #a8693a; }
+.capi .outline { stroke: #5a3418; stroke-width: 2.5; stroke-linejoin: round; }
+.capi .tuft { fill: none; stroke: #5a3418; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.capi .belly { fill: #f0cf9a; }
+.capi .muzzle { fill: #e9bd85; }
+.capi .nose { fill: #8a5233; stroke: #5a3418; stroke-width: 2; }
+.capi .paw { fill: #a8693a; }
+.capi .cheek { fill: #e88a7a; opacity: 0.55; }
+.capi .collar { fill: none; stroke: #8e2a35; stroke-width: 8; stroke-linecap: round; }
+.capi .line, .capi .line path { fill: none; stroke: #3b2314; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.capi .sweat { fill: #9fd3f0; opacity: 0; transition: opacity .3s ease; }
+.capi .zzz text { fill: #e0b04a; font: 700 14px var(--font-display); }
+.capi .sparkles { fill: #e0b04a; }
+.capi .zzz, .capi .sparkles, .capi .eyes-happy, .capi .eyes-closed,
+.capi .mouth-open, .capi .mouth-flat { opacity: 0; transition: opacity .25s ease; }
 
-form .svgContainer .armR {
-  transform-origin: top right;
+/* Movimiento: la cabeza sigue un poco, los ojos y el hocico un poco más */
+.capi .capi-head { transform-origin: 100px 140px; transform: translate(calc(var(--lx) * .35), calc(var(--ly) * .3)); transition: transform .6s cubic-bezier(.2,.9,.3,1); }
+.capi .eyes-open { transform: translate(var(--lx), var(--ly)); transition: transform .5s cubic-bezier(.2,.9,.3,1); }
+.capi .snout { transform: translate(calc(var(--lx) * .5), calc(var(--ly) * .4)); transition: transform .6s cubic-bezier(.2,.9,.3,1); }
+.capi .eye { transform-origin: center 82px; animation: capi-blink 5s infinite; }
+.capi .eyeL { transform-origin: 70px 82px; }
+.capi .eyeR { transform-origin: 130px 82px; }
+@keyframes capi-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+
+/* Brazos: escondidos abajo; suben a tapar los ojos */
+.capi .arm { transform: translateY(140px); transition: transform .45s cubic-bezier(.3,1.3,.5,1); }
+.capi .armR { transition-delay: .06s; }
+.capi.is-cover .arm { transform: translateY(0); }
+.capi.is-cover .eyes, .capi.is-cover .brows { opacity: 0; }
+.capi .eyes { transition: opacity .15s ease .15s; }
+.capi.is-cover .mouth-smile { opacity: 0; }
+.capi.is-cover .mouth-flat { opacity: 1; }
+
+/* Saludo de bienvenida */
+.capi .paw-wave { transform: translateY(110px); transform-origin: 165px 200px; transition: transform .5s cubic-bezier(.3,1.3,.5,1); }
+.capi.is-welcome .paw-wave { transform: translateY(0); animation: capi-wave .5s ease-in-out .5s 3 alternate; }
+@keyframes capi-wave { from { transform: rotate(0); } to { transform: rotate(-10deg); } }
+.capi.is-welcome .mouth-smile, .capi.is-happy .mouth-smile { opacity: 0; }
+.capi.is-welcome .mouth-open, .capi.is-happy .mouth-open { opacity: 1; }
+
+/* Escribiendo: ojos un poco más grandes y curiosos */
+.capi.is-typing .eye { animation: none; }
+.capi.is-typing .brows { transform: translateY(-3px); transition: transform .3s ease; }
+
+/* Éxito: ojos felices, boca abierta, destellos y un saltito */
+.capi.is-happy .eyes-open { opacity: 0; }
+.capi.is-happy .eyes-happy, .capi.is-happy .sparkles { opacity: 1; }
+.capi.is-happy { animation: capi-hop .5s ease; }
+@keyframes capi-hop { 40% { transform: translateY(-8px); } }
+
+/* Error: cejas preocupadas, boca ondulada, gota de sudor y "no" con la cabeza */
+.capi.is-error .browL { transform: rotate(14deg); transform-origin: 70px 64px; }
+.capi.is-error .browR { transform: rotate(-14deg); transform-origin: 130px 64px; }
+.capi.is-error .mouth-smile { opacity: 0; }
+.capi.is-error .mouth-flat, .capi.is-error .sweat { opacity: 1; }
+.capi.is-error .capi-head { animation: capi-no .5s ease; }
+@keyframes capi-no { 20%, 60% { transform: translateX(-5px) rotate(-3deg); } 40%, 80% { transform: translateX(5px) rotate(3deg); } }
+
+/* Dormido: ojos cerrados y zZ flotando */
+.capi.is-sleep .eyes-open, .capi.is-sleep .brows { opacity: 0; }
+.capi.is-sleep .eyes-closed, .capi.is-sleep .zzz { opacity: 1; }
+.capi.is-sleep .capi-head { animation: capi-breathe 3.5s ease-in-out infinite; }
+.capi.is-sleep .zzz { animation: capi-zzz 2.5s ease-in-out infinite; }
+@keyframes capi-breathe { 50% { transform: translateY(3px); } }
+@keyframes capi-zzz { 0% { transform: translateY(4px); } 50% { transform: translateY(-4px); } 100% { transform: translateY(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .capi *, .capi { animation: none !important; transition-duration: .01s !important; }
 }
 
 /* ==========================================================================
