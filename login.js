@@ -268,7 +268,7 @@ loginForm.addEventListener('submit', (e) => {
   const pass = password.value;
 
   if (!user || !pass) {
-    showLoginError('Por favor completa todos los campos');
+    showLoginError('Por favor complete todos los campos');
     return;
   }
 

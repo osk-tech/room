@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('crud-title').textContent = 'Bienvenido, admin';
 
     $('logout-btn').addEventListener('click', async () => {
-        if (!await confirmAction('Los cambios que hiciste en la demo se van a perder.', { title: '¿Cerrar sesión?', okText: 'Cerrar sesión' })) return;
+        if (!await confirmAction('Los cambios que hizo en la demo se van a perder.', { title: '¿Cerrar sesión?', okText: 'Cerrar sesión' })) return;
         try { sessionStorage.removeItem('roomdesk_demo_session'); } catch (e) { }
         window.location.href = 'index.html';
     });
@@ -869,7 +869,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function generateReport() {
         const r = currentReport();
         if (!r) return;
-        if (!window.jspdf) { showToast('No se pudo cargar la librería de PDF. Revisá tu conexión y recargá.', 'error'); return; }
+        if (!window.jspdf) { showToast('No se pudo cargar la librería de PDF. Revise su conexión y recargue la página.', 'error'); return; }
         const blob = makePdf(r);
         const report = {
             id: newId('rep'), name: reportNames[r.type], period: r.period,
